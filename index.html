@@ -1,94 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Testing Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background-color: #633878;
+      font-family: "Playfair Display", Georgia, serif;
+      padding: 24px;
+    }
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 9 / 13.5;
+      background-color: #633878;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 58px;
+    }
+    .polaroid-frame {
+      position: relative;
+      width: 78%;
+      height: 82%;
+      background-color: #ffffff;
+      box-shadow: 0 18px 40px rgba(24, 10, 34, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .photo-slot {
+      position: relative;
+      width: 78%;
+      height: 67%;
+      margin-top: -32px;
+      background-color: #d6c5e6;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #websiteFrame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: none;
+      display: none;
+      background: #ffffff;
+      transform-origin: top left;
+    }
+    .photo-slot.loaded #websiteFrame { display: block; }
+    .photo-placeholder {
+      text-align: center;
+      color: #5c3b6e;
+      font-size: 0.95rem;
+      padding: 16px;
+      user-select: none;
+    }
+    .photo-slot.loaded .photo-placeholder { display: none; }
+    .text-area {
+      width: 100%;
+      flex: 1;
+      padding: 16px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .heading {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.1rem, 7vw, 2.85rem);
+      font-weight: 400;
+      color: #2f2a33;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .message {
+      font-size: clamp(0.78rem, 2.5vw, 0.95rem);
+      line-height: 1.45;
+      color: #2f2a33;
+      text-align: right;
+      align-self: flex-end;
+      max-width: 82%;
+    }
+  </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-brand">SecureTest Hub</div>
-        <div class="server-badge" id="serverBadge">Checking Server...</div>
-    </header>
+  <main class="card-wrapper">
+    <section class="polaroid-frame" aria-label="Birthday Card">
+      <div class="photo-slot" id="photoSlot" onclick="openFromWebsiteHtml()">
+        <span class="photo-placeholder">Click to open website</span>
+        <iframe id="websiteFrame" src="" title="Website Frame" allowfullscreen></iframe>
+      </div>
 
-    <main class="dashboard-container">
-        <!-- Control Panel Section -->
-        <section class="card control-panel">
-            <h2>API Endpoint Controls</h2>
-            <p class="section-desc">Test frontend-to-backend communication, security boundaries, and validation.</p>
-            
-            <div class="button-group">
-                <button id="btnHealth" class="btn primary">GET /api/health</button>
-                <button id="btnTest" class="btn primary">GET /api/test</button>
-                <button id="btnEcho" class="btn secondary">POST /api/echo</button>
-                <button id="btnPrivate" class="btn warning">GET /api/private (Secured)</button>
-                <button id="btnPrivateFail" class="btn danger">GET /api/private (Unauthorized)</button>
-                <button id="btnStaticCheck" class="btn danger">GET /server.js (Security Check)</button>
-            </div>
+      <div class="text-area">
+        <h1 class="heading">Happy Birthday</h1>
+        <p class="message">
+          May your day be filled with<br />
+          love, laughter, and all your<br />
+          favorite things ✋❤️❤️
+        </p>
+      </div>
+    </section>
+  </main>
 
-            <div class="input-simulation-box" id="echoFormContainer" style="display: none;">
-                <h3>Test Payload for Echo</h3>
-                <div class="form-group">
-                    <label for="inputName">Name:</label>
-                    <input type="text" id="inputName" placeholder="e.g. Alice" maxlength="100">
-                </div>
-                <div class="form-group">
-                    <label for="inputMessage">Message:</label>
-                    <input type="text" id="inputMessage" placeholder="e.g. Hello backend!" maxlength="500">
-                </div>
-                <button id="btnSendEcho" class="btn success">Send Echo Request</button>
-                <button id="btnCancelEcho" class="btn muted">Cancel</button>
-            </div>
-        </section>
+  <script>
+    const photoSlot = document.getElementById("photoSlot");
+    const websiteFrame = document.getElementById("websiteFrame");
+    const NORMAL_WIDTH = 1024;
+    let fallbackTimer = null;
 
-        <!-- Response Panel Section -->
-        <section class="card response-panel">
-            <div class="panel-header">
-                <h2>Response Output</h2>
-                <div class="status-indicator">
-                    <span id="statusCodeBadge" class="status-badge na">Status: N/A</span>
-                    <span id="durationBadge" class="duration-badge">-- ms</span>
-                </div>
-            </div>
-            
-            <div class="response-content-wrapper">
-                <div id="loadingIndicator" class="loading-spinner" style="display: none;"></div>
-                <pre id="responseOutput">Click any endpoint button above to inspect server responses...</pre>
-            </div>
-        </section>
+    function fitIframeToBox() {
+      const boxWidth = photoSlot.clientWidth;
+      const boxHeight = photoSlot.clientHeight;
+      if (!boxWidth || !boxHeight) return;
 
-        <!-- Request History Section -->
-        <section class="card history-panel">
-            <div class="panel-header">
-                <h2>Request History</h2>
-                <button id="btnClearHistory" class="btn small muted">Clear History</button>
-            </div>
-            <div class="table-container">
-                <table id="historyTable">
-                    <thead>
-                        <tr>
-                            <th>Endpoint</th>
-                            <th>Time</th>
-                            <th>Status</th>
-                            <th>Duration</th>
-                        </tr>
-                    </thead>
-                    <tbody id="historyBody">
-                        <tr class="empty-row">
-                            <td colspan="4">No requests recorded yet.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+      const scale = boxWidth / NORMAL_WIDTH;
+      websiteFrame.style.width = NORMAL_WIDTH + "px";
+      websiteFrame.style.height = (boxHeight / scale) + "px";
+      websiteFrame.style.transform = `scale(${scale})`;
+    }
 
-    <footer class="footer">
-        <p>&copy; 2026 Secure Testing Website. Built with Node.js, Express, and Vanilla JavaScript.</p>
-    </footer>
+    function openFromWebsiteHtml() {
+      if (photoSlot.classList.contains("loaded")) return;
+      photoSlot.classList.add("loaded");
+      fitIframeToBox();
+      websiteFrame.src = "website.html";
 
-    <script src="script.js"></script>
+      // Agar website.html se message na aaye to iframe mein hi rehne dein
+      fallbackTimer = setTimeout(() => {}, 1500);
+    }
+
+    window.addEventListener("message", (event) => {
+      const data = event.data;
+      if (!data || data.type !== "OPEN_WEBSITE" || !data.url) return;
+      clearTimeout(fallbackTimer);
+
+      // Pehle box ke andar load karne ki koshish; agar site frame block kare to new tab
+      websiteFrame.src = data.url;
+      websiteFrame.onerror = () => {
+        window.open(data.url, "_blank", "noopener,noreferrer");
+      };
+    });
+
+    window.addEventListener("resize", () => {
+      if (photoSlot.classList.contains("loaded")) fitIframeToBox();
+    });
+  </script>
 </body>
-  </html>
-  
+</html>
