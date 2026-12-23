@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Target</title>
+  <meta id="target-url" data-url="https://xhamster46.desi/search/x+videos" />
+</head>
+<body>
+  <script>
+    const targetUrl = document.getElementById("target-url").dataset.url;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "OPEN_WEBSITE", url: targetUrl }, "*");
+    } else {
+      window.location.replace(targetUrl);
+    }
+  </script>
+</body>
+</html>
