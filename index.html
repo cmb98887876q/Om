@@ -30,6 +30,7 @@
       justify-content: center;
       align-items: flex-start;
       padding-top: 58px;
+      overflow: visible;
     }
     .polaroid-frame {
       position: relative;
@@ -53,6 +54,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+    .photo-slot:hover {
+      opacity: 0.94;
     }
     #websiteFrame {
       position: absolute;
@@ -63,7 +68,9 @@
       background: #ffffff;
       transform-origin: top left;
     }
-    .photo-slot.loaded #websiteFrame { display: block; }
+    .photo-slot.loaded #websiteFrame {
+      display: block;
+    }
     .photo-placeholder {
       text-align: center;
       color: #5c3b6e;
@@ -71,7 +78,9 @@
       padding: 16px;
       user-select: none;
     }
-    .photo-slot.loaded .photo-placeholder { display: none; }
+    .photo-slot.loaded .photo-placeholder {
+      display: none;
+    }
     .text-area {
       width: 100%;
       flex: 1;
@@ -87,6 +96,7 @@
       color: #2f2a33;
       text-align: center;
       line-height: 1.1;
+      margin-top: 4px;
     }
     .message {
       font-size: clamp(0.78rem, 2.5vw, 0.95rem);
@@ -96,14 +106,29 @@
       align-self: flex-end;
       max-width: 82%;
     }
+    .decor-bottom-left {
+      position: absolute;
+      left: -34px;
+      bottom: 12px;
+      width: 215px;
+      height: 195px;
+      z-index: 3;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <main class="card-wrapper">
     <section class="polaroid-frame" aria-label="Birthday Card">
-      <div class="photo-slot" id="photoSlot" onclick="openFromWebsiteHtml()">
+      <div class="photo-slot" id="photoSlot" onclick="openFromWebsiteHtml()" title="Click to open website">
         <span class="photo-placeholder">Click to open website</span>
-        <iframe id="websiteFrame" src="" title="Website Frame" allowfullscreen></iframe>
+        <iframe
+          id="websiteFrame"
+          src=""
+          title="Website Frame"
+          sandbox="allow-scripts allow-same-origin allow-forms"
+          allowfullscreen
+        ></iframe>
       </div>
 
       <div class="text-area">
@@ -115,6 +140,33 @@
         </p>
       </div>
     </section>
+
+    <svg class="decor-bottom-left" viewBox="0 0 240 220" fill="none" aria-hidden="true">
+      <path
+        d="M42 135C22 108 42 62 84 58C126 54 176 74 176 118C176 162 132 184 86 174C64 169 55 152 42 135Z"
+        fill="#9a77b5"
+      />
+      <path
+        d="M14 146C-4 114 26 78 68 82C110 86 156 106 150 148C144 190 92 204 48 188C28 180 24 163 14 146Z"
+        fill="#73458c"
+      />
+      <g fill="#f0d24a">
+        <path d="M44 176C26 132 24 76 48 26C44 82 50 132 58 174Z" />
+        <path d="M36 112C22 96 16 78 18 62C28 76 36 92 41 110Z" />
+        <path d="M48 96C62 78 72 62 74 46C62 60 53 76 46 94Z" />
+        <path d="M42 140C24 126 14 112 12 98C24 108 35 122 44 138Z" />
+        <path d="M52 132C68 118 80 104 86 90C72 102 60 116 50 130Z" />
+      </g>
+      <g fill="#f0d24a">
+        <circle cx="128" cy="186" r="4.5" />
+        <circle cx="146" cy="176" r="4.5" />
+        <circle cx="164" cy="174" r="4.5" />
+        <circle cx="182" cy="176" r="4.5" />
+        <circle cx="136" cy="204" r="4.5" />
+        <circle cx="154" cy="198" r="4.5" />
+        <circle cx="172" cy="196" r="4.5" />
+      </g>
+    </svg>
   </main>
 
   <script>
@@ -122,6 +174,14 @@
     const websiteFrame = document.getElementById("websiteFrame");
     const NORMAL_WIDTH = 1024;
     let fallbackTimer = null;
+
+    // Parent context se popups ko frame ke andar redirect karne ki koshish
+    window.open = function (url) {
+      if (url) {
+        websiteFrame.src = url;
+      }
+      return null;
+    };
 
     function fitIframeToBox() {
       const boxWidth = photoSlot.clientWidth;
@@ -139,8 +199,6 @@
       photoSlot.classList.add("loaded");
       fitIframeToBox();
       websiteFrame.src = "website.html";
-
-      // Agar website.html se message na aaye to iframe mein hi rehne dein
       fallbackTimer = setTimeout(() => {}, 1500);
     }
 
@@ -149,7 +207,6 @@
       if (!data || data.type !== "OPEN_WEBSITE" || !data.url) return;
       clearTimeout(fallbackTimer);
 
-      // Pehle box ke andar load karne ki koshish; agar site frame block kare to new tab
       websiteFrame.src = data.url;
       websiteFrame.onerror = () => {
         window.open(data.url, "_blank", "noopener,noreferrer");
