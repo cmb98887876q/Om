@@ -1,48 +1,37 @@
-const path = require('path');
-const express = require('express');
-const dotenv = require('dotenv');
-const rateLimit = require('express-rate-limit');
-const testRoutes = require('./routes/testRoutes');
-const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
 
-// Load environment variables
-dotenv.config();
+const ROOT = __dirname;
+const PNG_DIR = path.join(ROOT, "pngs");
+const IS_PNG = (name) => name.toLowerCase().endsWith(".png");
 
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-// Rate limiting setup
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: true, message: 'Too many requests from this IP, please try again later.' }
-});
-
-// Apply rate limiter to all API routes
-app.use('/api/', limiter);
-
-// Middleware to parse JSON bodies with size limit (prevents oversized requests)
-app.use(express.json({ limit: '10kb' }));
-
-// Secure Static file serving: Serve ONLY the public directory
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Mount API routes
-app.use('/api', testRoutes);
-
-// 404 handler for unknown routes
-app.use(notFoundHandler);
-
-// Global Error Handler
-app.use(errorHandler);
-
-// Start server
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server is running securely on https://cmb98887876q.github:${PORT}`);
-  });
+function naturalSort(a, b) {
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 }
 
-module.exports = app;
+http.createServer((req, res) => {
+  if (req.url === "/api/pngs") {
+    const files = fs.existsSync(PNG_DIR)
+      ? fs.readdirSync(PNG_DIR).filter(IS_PNG).sort(naturalSort)
+      : [];
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify(files));
+  }
+
+  if (req.url.startsWith("/pngs/")) {
+    const safeName = path.basename(decodeURIComponent(req.url.slice(6)));
+    if (!IS_PNG(safeName)) {
+      res.writeHead(404);
+      return res.end("Not found");
+    }
+    const filePath = path.join(PNG_DIR, safeName);
+    if (fs.existsSync(filePath)) {
+      res.writeHead(200, { "Content-Type": "image/png" });
+      return fs.createReadStream(filePath).pipe(res);
+    }
+  }
+
+  res.writeHead(200, { "Content-Type": "text/html" });
+  fs.createReadStream(path.join(ROOT, "index.html")).pipe(res);
+}).listen(3000, () => console.log("http://localhost:3000"));
