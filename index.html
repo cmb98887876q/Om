@@ -3,219 +3,448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
+  <title>Admin Panel - Direct PDF Download Link Generator</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background-color: #633878;
-      font-family: "Playfair Display", Georgia, serif;
-      padding: 24px;
-    }
-    .card-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      aspect-ratio: 9 / 13.5;
-      background-color: #633878;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding-top: 58px;
-      overflow: visible;
-    }
-    .polaroid-frame {
-      position: relative;
-      width: 78%;
-      height: 82%;
-      background-color: #ffffff;
-      box-shadow: 0 18px 40px rgba(24, 10, 34, 0.35);
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      z-index: 2;
+      padding: 20px;
     }
-    .photo-slot {
-      position: relative;
-      width: 78%;
-      height: 67%;
-      margin-top: -32px;
-      background-color: #d6c5e6;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.2s ease;
-    }
-    .photo-slot:hover {
-      opacity: 0.94;
-    }
-    #websiteFrame {
-      position: absolute;
-      top: 0;
-      left: 0;
-      border: none;
-      display: none;
-      background: #ffffff;
-      transform-origin: top left;
-    }
-    .photo-slot.loaded #websiteFrame {
-      display: block;
-    }
-    .photo-placeholder {
-      text-align: center;
-      color: #5c3b6e;
-      font-size: 0.95rem;
-      padding: 16px;
-      user-select: none;
-    }
-    .photo-slot.loaded .photo-placeholder {
-      display: none;
-    }
-    .text-area {
+
+    .container {
       width: 100%;
-      flex: 1;
-      padding: 16px 24px 22px;
+      max-width: 720px;
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .header {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .heading {
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(2.1rem, 7vw, 2.85rem);
-      font-weight: 400;
-      color: #2f2a33;
+
+    .header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.7);
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus {
+      border-color: #38bdf8;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.5);
+      color: #94a3b8;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .file-list {
+      margin-top: 28px;
+    }
+
+    .file-list h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+
+    .file-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .file-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: #f8fafc;
+      word-break: break-all;
+    }
+
+    .file-meta {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-download {
+      background: #10b981;
+      color: #022c22;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-action:hover {
+      opacity: 0.88;
+    }
+
+    .link-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #38bdf8;
+      word-break: break-all;
+      font-family: monospace;
+    }
+
+    .empty-state {
       text-align: center;
-      line-height: 1.1;
-      margin-top: 4px;
+      color: #64748b;
+      padding: 20px;
+      font-size: 0.9rem;
     }
-    .message {
-      font-size: clamp(0.78rem, 2.5vw, 0.95rem);
-      line-height: 1.45;
-      color: #2f2a33;
-      text-align: right;
-      align-self: flex-end;
-      max-width: 82%;
+
+    .hidden {
+      display: none;
     }
-    .decor-bottom-left {
-      position: absolute;
-      left: -34px;
-      bottom: 12px;
-      width: 215px;
-      height: 195px;
-      z-index: 3;
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #022c22;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <main class="card-wrapper">
-    <section class="polaroid-frame" aria-label="Birthday Card">
-      <div class="photo-slot" id="photoSlot" onclick="openFromWebsiteHtml()" title="Click to open website">
-        <span class="photo-placeholder">Click to open website</span>
-        <iframe
-          id="websiteFrame"
-          src=""
-          title="Website Frame"
-          sandbox="allow-scripts allow-same-origin allow-forms"
-          allowfullscreen
-        ></iframe>
-      </div>
 
-      <div class="text-area">
-        <h1 class="heading">Happy Birthday</h1>
-        <p class="message">
-          May your day be filled with<br />
-          love, laughter, and all your<br />
-          favorite things ✋❤️❤️
-        </p>
-      </div>
-    </section>
+  <div class="container">
+    <div class="header">
+      <h1>Admin File Panel</h1>
+      <span class="badge">Direct Download</span>
+    </div>
 
-    <svg class="decor-bottom-left" viewBox="0 0 240 220" fill="none" aria-hidden="true">
-      <path
-        d="M42 135C22 108 42 62 84 58C126 54 176 74 176 118C176 162 132 184 86 174C64 169 55 152 42 135Z"
-        fill="#9a77b5"
-      />
-      <path
-        d="M14 146C-4 114 26 78 68 82C110 86 156 106 150 148C144 190 92 204 48 188C28 180 24 163 14 146Z"
-        fill="#73458c"
-      />
-      <g fill="#f0d24a">
-        <path d="M44 176C26 132 24 76 48 26C44 82 50 132 58 174Z" />
-        <path d="M36 112C22 96 16 78 18 62C28 76 36 92 41 110Z" />
-        <path d="M48 96C62 78 72 62 74 46C62 60 53 76 46 94Z" />
-        <path d="M42 140C24 126 14 112 12 98C24 108 35 122 44 138Z" />
-        <path d="M52 132C68 118 80 104 86 90C72 102 60 116 50 130Z" />
-      </g>
-      <g fill="#f0d24a">
-        <circle cx="128" cy="186" r="4.5" />
-        <circle cx="146" cy="176" r="4.5" />
-        <circle cx="164" cy="174" r="4.5" />
-        <circle cx="182" cy="176" r="4.5" />
-        <circle cx="136" cy="204" r="4.5" />
-        <circle cx="154" cy="198" r="4.5" />
-        <circle cx="172" cy="196" r="4.5" />
-      </g>
-    </svg>
-  </main>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('local')">Upload File (Local)</button>
+      <button class="tab-btn" onclick="switchTab('server')">Server / URL Link</button>
+    </div>
+
+    <!-- Local File Upload Mode -->
+    <div id="localTab">
+      <div class="form-group">
+        <label for="fileInput">File select karein (e.g. iti2nd.pdf):</label>
+        <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.zip,.png,.jpg,*/*" />
+      </div>
+      <div class="form-group">
+        <label for="customNameLocal">Download File Name (Optional):</label>
+        <input type="text" id="customNameLocal" placeholder="iti2nd.pdf" />
+      </div>
+      <button class="btn-primary" onclick="addLocalFile()">Create Direct Download Link</button>
+    </div>
+
+    <!-- Server URL Mode -->
+    <div id="serverTab" class="hidden">
+      <div class="form-group">
+        <label for="serverUrl">File Path ya URL (e.g. ./iti2nd.pdf ya https://example.com/iti2nd.pdf):</label>
+        <input type="text" id="serverUrl" value="iti2nd.pdf" placeholder="iti2nd.pdf" />
+      </div>
+      <div class="form-group">
+        <label for="customNameServer">Download File Name:</label>
+        <input type="text" id="customNameServer" value="iti2nd.pdf" placeholder="iti2nd.pdf" />
+      </div>
+      <button class="btn-primary" onclick="addServerFile()">Create Server Download Link</button>
+    </div>
+
+    <!-- Generated Links List -->
+    <div class="file-list">
+      <h2>Generated Download Links</h2>
+      <div id="linksContainer">
+        <div class="empty-state">Abhi koi file link nahi bana hai. Upar se file add karein.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Link copy ho gaya!</div>
 
   <script>
-    const photoSlot = document.getElementById("photoSlot");
-    const websiteFrame = document.getElementById("websiteFrame");
-    const NORMAL_WIDTH = 1024;
-    let fallbackTimer = null;
+    const linksContainer = document.getElementById('linksContainer');
+    const toast = document.getElementById('toast');
+    let filesList = [];
 
-    // Parent context se popups ko frame ke andar redirect karne ki koshish
-    window.open = function (url) {
-      if (url) {
-        websiteFrame.src = url;
+    // Default example for iti2nd.pdf
+    window.addEventListener('DOMContentLoaded', () => {
+      filesList.push({
+        id: Date.now(),
+        name: 'iti2nd.pdf',
+        url: 'iti2nd.pdf',
+        type: 'Server File',
+        isLocal: false
+      });
+      renderLinks();
+    });
+
+    function switchTab(tab) {
+      const localTab = document.getElementById('localTab');
+      const serverTab = document.getElementById('serverTab');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      if (tab === 'local') {
+        localTab.classList.remove('hidden');
+        serverTab.classList.add('hidden');
+        buttons[0].classList.add('active');
+        buttons[1].classList.remove('active');
+      } else {
+        localTab.classList.add('hidden');
+        serverTab.classList.remove('hidden');
+        buttons[0].classList.remove('active');
+        buttons[1].classList.add('active');
       }
-      return null;
-    };
-
-    function fitIframeToBox() {
-      const boxWidth = photoSlot.clientWidth;
-      const boxHeight = photoSlot.clientHeight;
-      if (!boxWidth || !boxHeight) return;
-
-      const scale = boxWidth / NORMAL_WIDTH;
-      websiteFrame.style.width = NORMAL_WIDTH + "px";
-      websiteFrame.style.height = (boxHeight / scale) + "px";
-      websiteFrame.style.transform = `scale(${scale})`;
     }
 
-    function openFromWebsiteHtml() {
-      if (photoSlot.classList.contains("loaded")) return;
-      photoSlot.classList.add("loaded");
-      fitIframeToBox();
-      websiteFrame.src = "website.html";
-      fallbackTimer = setTimeout(() => {}, 1500);
+    function addLocalFile() {
+      const fileInput = document.getElementById('fileInput');
+      const customName = document.getElementById('customNameLocal').value.trim();
+
+      if (!fileInput.files.length) {
+        alert('Pehle koi file select karein!');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const fileName = customName || file.name;
+      const blobUrl = URL.createObjectURL(file);
+
+      filesList.unshift({
+        id: Date.now(),
+        name: fileName,
+        url: blobUrl,
+        size: (file.size / 1024).toFixed(1) + ' KB',
+        type: 'Local File',
+        isLocal: true
+      });
+
+      fileInput.value = '';
+      document.getElementById('customNameLocal').value = '';
+      renderLinks();
+      showToast('Direct download link ready!');
     }
 
-    window.addEventListener("message", (event) => {
-      const data = event.data;
-      if (!data || data.type !== "OPEN_WEBSITE" || !data.url) return;
-      clearTimeout(fallbackTimer);
+    function addServerFile() {
+      const serverUrl = document.getElementById('serverUrl').value.trim();
+      const customName = document.getElementById('customNameServer').value.trim() || 'iti2nd.pdf';
 
-      websiteFrame.src = data.url;
-      websiteFrame.onerror = () => {
-        window.open(data.url, "_blank", "noopener,noreferrer");
-      };
-    });
+      if (!serverUrl) {
+        alert('File path ya URL daalein!');
+        return;
+      }
 
-    window.addEventListener("resize", () => {
-      if (photoSlot.classList.contains("loaded")) fitIframeToBox();
-    });
+      filesList.unshift({
+        id: Date.now(),
+        name: customName,
+        url: serverUrl,
+        type: 'Server URL',
+        isLocal: false
+      });
+
+      renderLinks();
+      showToast('Server download link add ho gaya!');
+    }
+
+    function copyLink(url) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Link copy ho gaya!');
+      }).catch(() => {
+        alert('Link: ' + url);
+      });
+    }
+
+    function deleteFile(id) {
+      const item = filesList.find(f => f.id === id);
+      if (item && item.isLocal) {
+        URL.revokeObjectURL(item.url);
+      }
+      filesList = filesList.filter(f => f.id !== id);
+      renderLinks();
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function renderLinks() {
+      if (filesList.length === 0) {
+        linksContainer.innerHTML = '<div class="empty-state">Abhi koi file link nahi bana hai. Upar se file add karein.</div>';
+        return;
+      }
+
+      linksContainer.innerHTML = filesList.map(file => `
+        <div class="file-card">
+          <div class="file-info">
+            <span class="file-name">${escapeHtml(file.name)}</span>
+            <span class="file-meta">${file.type}${file.size ? ' • ' + file.size : ''}</span>
+          </div>
+          <div class="link-box">${escapeHtml(file.url)}</div>
+          <div class="actions">
+            <a href="${file.url}" download="${escapeHtml(file.name)}" class="btn-action btn-download">
+              ⬇ Direct Download
+            </a>
+            <button onclick="copyLink('${file.url}')" class="btn-action btn-copy">
+              📋 Copy Link
+            </button>
+            <button onclick="deleteFile(${file.id})" class="btn-action btn-delete">
+              🗑 Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
   </script>
+
 </body>
 </html>
