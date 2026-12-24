@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ffff JPG Checklist</title>
+  <title>PNG Folder Checklist</title>
   <style>
     :root {
       --navy: #073061;
@@ -24,19 +24,8 @@
     }
     .wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 20px; }
 
-    /* Top pill banner like reference */
-    .banner-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .banner-line {
-      flex: 1;
-      height: 3px;
-      background: var(--navy);
-      border-radius: 999px;
-    }
+    .banner-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .banner-line { flex: 1; height: 3px; background: var(--navy); border-radius: 999px; }
     .banner-pill {
       background: linear-gradient(180deg, #0a3c78, var(--navy-dark));
       color: #fff;
@@ -45,7 +34,6 @@
       font-size: 22px;
       font-weight: 800;
       font-style: italic;
-      letter-spacing: 0.3px;
       box-shadow: 0 4px 12px rgba(7, 48, 97, 0.25);
     }
     .banner-pill span { color: var(--yellow); }
@@ -68,13 +56,9 @@
       font-weight: 700;
       cursor: pointer;
     }
-    button.yellow {
-      background: var(--yellow);
-      color: var(--navy-dark);
-    }
+    button.yellow { background: var(--yellow); color: var(--navy-dark); }
     .status { font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    /* Card grid matching reference image */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -155,22 +139,12 @@
       outline: none;
     }
 
-    /* One-by-one view */
-    .one-wrap {
-      display: none;
-      gap: 12px;
-    }
+    .one-wrap { display: none; gap: 12px; }
     .one-wrap.active { display: grid; }
     .one-wrap .card-body { min-height: 340px; }
     .one-wrap .card-body img { height: 320px; }
-    .one-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .one-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-    /* Footer bar like reference */
     .footer-bar {
       margin-top: 16px;
       background: linear-gradient(180deg, #0b4182, var(--navy-dark));
@@ -180,11 +154,9 @@
       text-align: center;
       font-weight: 800;
       font-style: italic;
-      letter-spacing: 0.3px;
     }
     .footer-bar span { color: var(--yellow); margin: 0 8px; }
 
-    /* Selected List panel */
     .list-card {
       background: var(--white);
       border: 3px solid var(--navy);
@@ -211,16 +183,16 @@
     <div>
       <div class="banner-wrap">
         <div class="banner-line"></div>
-        <div class="banner-pill">ffff JPG <span>Checklist</span></div>
+        <div class="banner-pill">PNG Folder <span>Checklist</span></div>
         <div class="banner-line"></div>
       </div>
 
       <div class="toolbar">
-        <div class="status" id="status">Loading ffff*.jpg files...</div>
+        <div class="status" id="status">Loading PNG files...</div>
         <div class="btns">
           <button id="modeBtn" type="button">One-by-One View</button>
           <button id="pickFolderBtn" class="yellow" type="button">Pick Folder (Fallback)</button>
-          <input id="folderInput" type="file" webkitdirectory directory multiple accept=".jpg,image/jpeg" hidden />
+          <input id="folderInput" type="file" webkitdirectory directory multiple accept=".png,image/png" hidden />
         </div>
       </div>
 
@@ -248,7 +220,7 @@
       <div class="grid" id="grid"></div>
 
       <div class="footer-bar">
-        Fast Selection <span>•</span> Live Piece List
+        All PNGs with Name <span>•</span> Live Piece List
       </div>
     </div>
 
@@ -267,8 +239,6 @@
   </div>
 
   <script>
-    const PATTERN = /^ffff\d*\.jpg$/i;
-
     const grid = document.getElementById("grid");
     const statusEl = document.getElementById("status");
     const selectedList = document.getElementById("selectedList");
@@ -296,18 +266,23 @@
       return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
     }
 
+    function displayName(fileName) {
+      return fileName.replace(/\.png$/i, "");
+    }
+
     function renderAll() {
       grid.innerHTML = "";
       entries.forEach((item, idx) => {
+        const label = displayName(item.name);
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <div class="card-head">
-            <div class="card-title" title="${item.name}">${item.name}</div>
+            <div class="card-title" title="${item.name}">${label}</div>
             <input type="checkbox" class="card-check" ${item.checked ? "checked" : ""} data-role="check" />
           </div>
           <div class="card-body">
-            <img src="${item.url}" alt="${item.name}" loading="lazy" />
+            <img src="${item.url}" alt="${label}" loading="lazy" />
             <label class="piece-badge">
               <input type="number" min="0" value="${item.pcs}" data-role="pcs" />
               <span>Piece</span>
@@ -344,10 +319,11 @@
 
       currentIdx = Math.max(0, Math.min(currentIdx, entries.length - 1));
       const item = entries[currentIdx];
+      const label = displayName(item.name);
       oneCounter.textContent = `${currentIdx + 1} / ${entries.length}`;
-      oneTitle.textContent = item.name;
+      oneTitle.textContent = label;
       oneImg.src = item.url;
-      oneImg.alt = item.name;
+      oneImg.alt = label;
       onePcs.value = String(item.pcs);
       oneCheck.checked = item.checked;
     }
@@ -367,7 +343,7 @@
       chosen.forEach((e) => {
         total += e.pcs;
         const li = document.createElement("li");
-        li.textContent = `${e.name} — ${e.pcs} Piece`;
+        li.textContent = `${displayName(e.name)} — ${e.pcs} Piece`;
         selectedList.appendChild(li);
       });
       totalPcsEl.textContent = String(total);
@@ -403,17 +379,17 @@
 
     async function loadFromServer() {
       try {
-        const res = await fetch("/api/ffff-images");
+        const res = await fetch("/api/pngs");
         if (!res.ok) throw new Error("No server");
         const files = await res.json();
         entries = files.map((name) => ({
           name,
-          url: `/images/${encodeURIComponent(name)}`,
+          url: `/pngs/${encodeURIComponent(name)}`,
           pcs: 1,
           checked: false
         }));
         currentIdx = 0;
-        statusEl.textContent = `Auto-loaded ${entries.length} file(s) matching ffff*.jpg.`;
+        statusEl.textContent = `Auto-loaded ${entries.length} PNG file(s).`;
         renderAll();
       } catch {
         statusEl.textContent = "Local server nahi mila. 'Pick Folder (Fallback)' se folder chunein.";
@@ -423,7 +399,7 @@
     pickFolderBtn.addEventListener("click", () => folderInput.click());
     folderInput.addEventListener("change", () => {
       const matched = Array.from(folderInput.files || [])
-        .filter((f) => PATTERN.test(f.name))
+        .filter((f) => f.name.toLowerCase().endsWith(".png"))
         .sort((a, b) => naturalSort(a.name, b.name));
 
       entries = matched.map((file) => ({
@@ -433,7 +409,7 @@
         checked: false
       }));
       currentIdx = 0;
-      statusEl.textContent = `Loaded ${entries.length} file(s) matching ffff*.jpg.`;
+      statusEl.textContent = `Loaded ${entries.length} PNG file(s).`;
       renderAll();
     });
 
