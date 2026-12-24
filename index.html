@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PNG Folder Checklist</title>
+  <title>PNG & JPG Folder Checklist</title>
   <style>
     :root {
       --navy: #073061;
@@ -176,6 +176,18 @@
       font-weight: 900;
       color: var(--navy-dark);
     }
+
+    .server-actions { display: flex; gap: 8px; }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -183,16 +195,16 @@
     <div>
       <div class="banner-wrap">
         <div class="banner-line"></div>
-        <div class="banner-pill">PNG Folder <span>Checklist</span></div>
+        <div class="banner-pill">PNG &amp; JPG <span>Checklist</span></div>
         <div class="banner-line"></div>
       </div>
 
       <div class="toolbar">
-        <div class="status" id="status">Loading PNG files...</div>
+        <div class="status" id="status">Loading PNG &amp; JPG files...</div>
         <div class="btns">
           <button id="modeBtn" type="button">One-by-One View</button>
           <button id="pickFolderBtn" class="yellow" type="button">Pick Folder (Fallback)</button>
-          <input id="folderInput" type="file" webkitdirectory directory multiple accept=".png,image/png" hidden />
+          <input id="folderInput" type="file" webkitdirectory directory multiple accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
         </div>
       </div>
 
@@ -220,7 +232,7 @@
       <div class="grid" id="grid"></div>
 
       <div class="footer-bar">
-        All PNGs with Name <span>•</span> Live Piece List
+        PNG &amp; JPG with Name <span>•</span> Live Piece List
       </div>
     </div>
 
@@ -236,9 +248,73 @@
         </div>
       </div>
     </div>
+
+    <!-- Embedded server.js inside HTML -->
+    <div class="list-card">
+      <div class="card-head">
+        <div class="card-title">server.js (Node Local Server)</div>
+        <div class="server-actions">
+          <button id="copyServerBtn" class="yellow" type="button">Copy</button>
+          <button id="downloadServerBtn" type="button">Download server.js</button>
+        </div>
+      </div>
+      <div class="list-body">
+        <script type="text/plain" id="serverJsSource">
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = __dirname;
+const IMG_DIR = path.join(ROOT, "images");
+const EXT_MAP = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg"
+};
+
+function isImage(name) {
+  return Object.prototype.hasOwnProperty.call(EXT_MAP, path.extname(name).toLowerCase());
+}
+
+function naturalSort(a, b) {
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+}
+
+http.createServer((req, res) => {
+  if (req.url === "/api/images") {
+    const files = fs.existsSync(IMG_DIR)
+      ? fs.readdirSync(IMG_DIR).filter(isImage).sort(naturalSort)
+      : [];
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify(files));
+  }
+
+  if (req.url.startsWith("/images/")) {
+    const safeName = path.basename(decodeURIComponent(req.url.slice(8)));
+    const ext = path.extname(safeName).toLowerCase();
+    if (!EXT_MAP[ext]) {
+      res.writeHead(404);
+      return res.end("Not found");
+    }
+    const filePath = path.join(IMG_DIR, safeName);
+    if (fs.existsSync(filePath)) {
+      res.writeHead(200, { "Content-Type": EXT_MAP[ext] });
+      return fs.createReadStream(filePath).pipe(res);
+    }
+  }
+
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+  fs.createReadStream(path.join(ROOT, "index.html")).pipe(res);
+}).listen(3000, () => console.log("http://localhost:3000"));
+        </script>
+        <pre id="serverCodeView"></pre>
+      </div>
+    </div>
   </div>
 
   <script>
+    const IMG_EXT_REGEX = /\.(png|jpe?g)$/i;
+
     const grid = document.getElementById("grid");
     const statusEl = document.getElementById("status");
     const selectedList = document.getElementById("selectedList");
@@ -258,6 +334,33 @@
     const pickFolderBtn = document.getElementById("pickFolderBtn");
     const folderInput = document.getElementById("folderInput");
 
+    const serverSource = document.getElementById("serverJsSource").textContent.trim();
+    const serverCodeView = document.getElementById("serverCodeView");
+    const copyServerBtn = document.getElementById("copyServerBtn");
+    const downloadServerBtn = document.getElementById("downloadServerBtn");
+
+    serverCodeView.textContent = serverSource;
+
+    copyServerBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(serverSource);
+        copyServerBtn.textContent = "Copied!";
+        setTimeout(() => (copyServerBtn.textContent = "Copy"), 1500);
+      } catch {
+        copyServerBtn.textContent = "Copy failed";
+      }
+    });
+
+    downloadServerBtn.addEventListener("click", () => {
+      const blob = new Blob([serverSource], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "server.js";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
     let entries = [];
     let oneMode = false;
     let currentIdx = 0;
@@ -267,7 +370,7 @@
     }
 
     function displayName(fileName) {
-      return fileName.replace(/\.png$/i, "");
+      return fileName.replace(IMG_EXT_REGEX, "");
     }
 
     function renderAll() {
@@ -379,27 +482,27 @@
 
     async function loadFromServer() {
       try {
-        const res = await fetch("/api/pngs");
+        const res = await fetch("/api/images");
         if (!res.ok) throw new Error("No server");
         const files = await res.json();
         entries = files.map((name) => ({
           name,
-          url: `/pngs/${encodeURIComponent(name)}`,
+          url: `/images/${encodeURIComponent(name)}`,
           pcs: 1,
           checked: false
         }));
         currentIdx = 0;
-        statusEl.textContent = `Auto-loaded ${entries.length} PNG file(s).`;
+        statusEl.textContent = `Auto-loaded ${entries.length} PNG/JPG file(s).`;
         renderAll();
       } catch {
-        statusEl.textContent = "Local server nahi mila. 'Pick Folder (Fallback)' se folder chunein.";
+        statusEl.textContent = "Local server nahi mila. Neeche se server.js download karein ya 'Pick Folder (Fallback)' use karein.";
       }
     }
 
     pickFolderBtn.addEventListener("click", () => folderInput.click());
     folderInput.addEventListener("change", () => {
       const matched = Array.from(folderInput.files || [])
-        .filter((f) => f.name.toLowerCase().endsWith(".png"))
+        .filter((f) => IMG_EXT_REGEX.test(f.name))
         .sort((a, b) => naturalSort(a.name, b.name));
 
       entries = matched.map((file) => ({
@@ -409,7 +512,7 @@
         checked: false
       }));
       currentIdx = 0;
-      statusEl.textContent = `Loaded ${entries.length} PNG file(s).`;
+      statusEl.textContent = `Loaded ${entries.length} PNG/JPG file(s).`;
       renderAll();
     });
 
