@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Casing & Capping Accessories — PDF Builder</title>
+  <title>Casing & Capping Accessories — Invoice PDF Builder</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --bg: #09101d;
-      --panel: rgba(16, 28, 49, 0.9);
+      --panel: rgba(16, 28, 49, 0.92);
       --card: #12213b;
       --card-border: rgba(148, 163, 184, 0.2);
-      --navy: #07326a;
+      --crimson: #c81e2b;
       --accent: #ffd900;
       --accent-green: #22c55e;
       --text: #f8fafc;
@@ -27,8 +27,8 @@
     body {
       font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 92%, rgba(255, 217, 0, 0.14), transparent 42%),
+        radial-gradient(circle at 12% 8%, rgba(200, 30, 43, 0.2), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(255, 217, 0, 0.12), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -40,7 +40,7 @@
 
     .app {
       width: 100%;
-      max-width: 940px;
+      max-width: 980px;
       background: var(--panel);
       backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
@@ -51,7 +51,7 @@
 
     .top-header {
       padding: 20px 24px;
-      background: linear-gradient(135deg, rgba(7, 50, 106, 0.95), rgba(15, 23, 42, 0.96));
+      background: linear-gradient(135deg, rgba(127, 17, 29, 0.92), rgba(15, 23, 42, 0.96));
       border-bottom: 1px solid var(--card-border);
       display: flex;
       flex-wrap: wrap;
@@ -64,7 +64,6 @@
       font-size: clamp(1.25rem, 2.5vw, 1.75rem);
       font-weight: 800;
       font-style: italic;
-      letter-spacing: 0.2px;
     }
 
     .title-group h1 span {
@@ -73,7 +72,7 @@
 
     .title-group p {
       font-size: 0.86rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-top: 4px;
     }
 
@@ -87,7 +86,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent);
-      background: rgba(255, 217, 0, 0.12);
+      background: rgba(255, 217, 0, 0.14);
       border: 1px solid rgba(255, 217, 0, 0.35);
       padding: 7px 13px;
       border-radius: 999px;
@@ -95,8 +94,45 @@
 
     .pill.green {
       color: #86efac;
-      background: rgba(34, 197, 94, 0.14);
+      background: rgba(34, 197, 94, 0.16);
       border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .details-panel {
+      padding: 16px 24px;
+      background: rgba(9, 16, 30, 0.65);
+      border-bottom: 1px solid var(--card-border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field input {
+      background: #0c172a;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
     }
 
     .toolbar {
@@ -104,7 +140,7 @@
       flex-wrap: wrap;
       gap: 10px;
       padding: 14px 24px;
-      background: rgba(8, 15, 28, 0.65);
+      background: rgba(8, 15, 28, 0.55);
       border-bottom: 1px solid var(--card-border);
       align-items: center;
     }
@@ -119,11 +155,24 @@
       padding: 10px 14px;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
     .search-input:focus {
       border-color: var(--accent);
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .grid {
@@ -159,7 +208,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 9px 12px;
-      background: rgba(7, 50, 106, 0.62);
+      background: rgba(200, 30, 43, 0.24);
       font-size: 0.8rem;
       font-weight: 700;
     }
@@ -221,7 +270,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(9, 16, 29, 0.7);
+      background: rgba(9, 16, 29, 0.72);
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 4px;
@@ -239,15 +288,6 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .qty-btn:hover {
-      background: rgba(255, 217, 0, 0.28);
-    }
-
-    .qty-btn:active {
-      transform: scale(0.94);
     }
 
     .qty-label {
@@ -265,7 +305,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 16px 24px;
-      background: rgba(8, 15, 28, 0.82);
+      background: rgba(8, 15, 28, 0.85);
       border-top: 1px solid var(--card-border);
     }
 
@@ -284,15 +324,10 @@
     .action-btn {
       border: none;
       border-radius: 11px;
-      padding: 10px 17px;
+      padding: 10px 18px;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .action-btn:active {
-      transform: scale(0.98);
     }
 
     .btn-ghost {
@@ -301,12 +336,9 @@
     }
 
     .btn-pdf {
-      background: linear-gradient(135deg, var(--accent), #f59e0b);
-      color: #0f172a;
-    }
-
-    .btn-pdf:hover {
-      opacity: 0.94;
+      background: linear-gradient(135deg, var(--crimson), #991b1b);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(200, 30, 43, 0.35);
     }
   </style>
 </head>
@@ -315,13 +347,56 @@
     <header class="top-header">
       <div class="title-group">
         <h1>Casing &amp; Capping <span>Accessories</span></h1>
-        <p>Adjust piece count with + / - and generate a clean PDF (Image &rarr; Name - Piece)</p>
+        <p>Invoice-style PDF builder with editable header, payment &amp; item quantities</p>
       </div>
       <div class="stats-row">
         <div class="pill" id="count-pill">0 Selected</div>
         <div class="pill green" id="total-pieces-pill">0 Pieces</div>
       </div>
     </header>
+
+    <section class="details-panel" aria-label="Invoice details">
+      <div class="field">
+        <label for="company-name">Company Name</label>
+        <input id="company-name" value="COMPANY" />
+      </div>
+      <div class="field">
+        <label for="client-name">Invoice To</label>
+        <input id="client-name" value="Manik Dass" />
+      </div>
+      <div class="field">
+        <label for="client-role">Role / Address</label>
+        <input id="client-role" value="Managing Director, Assam" />
+      </div>
+      <div class="field">
+        <label for="client-phone">Phone</label>
+        <input id="client-phone" value="6901758002" />
+      </div>
+      <div class="field">
+        <label for="client-email">Email</label>
+        <input id="client-email" value="melectrician.assam@gmail.com" />
+      </div>
+      <div class="field">
+        <label for="invoice-no">Invoice #</label>
+        <input id="invoice-no" value="INV-0123" />
+      </div>
+      <div class="field">
+        <label for="invoice-date">Invoice Date</label>
+        <input id="invoice-date" value="25 Dec 2026" />
+      </div>
+      <div class="field">
+        <label for="account-no">Account No.</label>
+        <input id="account-no" value="ACC-0123" />
+      </div>
+      <div class="field">
+        <label for="bank-name">Bank Name</label>
+        <input id="bank-name" value="Airtel Payment Bank" />
+      </div>
+      <div class="field">
+        <label for="bank-ac-no">Bank A/C No.</label>
+        <input id="bank-ac-no" value="9101365871" />
+      </div>
+    </section>
 
     <div class="toolbar">
       <input
@@ -330,6 +405,10 @@
         id="search-input"
         placeholder="Search accessory (e.g. Angle, Junction, Base)..."
       />
+      <label class="toggle-chip">
+        <input type="checkbox" id="pdf-check-col" checked />
+        Show CHECK box in PDF
+      </label>
       <button type="button" class="action-btn btn-ghost" id="toggle-all-btn">Select All</button>
     </div>
 
@@ -339,7 +418,7 @@
       <span class="footer-note">Clean Wiring &bull; Professional Finish</span>
       <div class="btn-row">
         <button type="button" class="action-btn btn-ghost" id="clear-btn">Clear</button>
-        <button type="button" class="action-btn btn-pdf" id="generate-pdf-btn">Generate PDF</button>
+        <button type="button" class="action-btn btn-pdf" id="generate-pdf-btn">Generate Invoice PDF</button>
       </div>
     </footer>
   </div>
@@ -360,6 +439,7 @@
     const toggleAllBtn = document.getElementById("toggle-all-btn");
     const clearBtn = document.getElementById("clear-btn");
     const generatePdfBtn = document.getElementById("generate-pdf-btn");
+    const pdfCheckCol = document.getElementById("pdf-check-col");
     const imageCache = new Map();
 
     function formatPiece(qty) {
@@ -441,7 +521,6 @@
         minusBtn.type = "button";
         minusBtn.className = "qty-btn";
         minusBtn.textContent = "−";
-        minusBtn.ariaLabel = `Decrease ${item.name} quantity`;
 
         const qtyLabel = document.createElement("span");
         qtyLabel.className = "qty-label";
@@ -451,7 +530,6 @@
         plusBtn.type = "button";
         plusBtn.className = "qty-btn";
         plusBtn.textContent = "+";
-        plusBtn.ariaLabel = `Increase ${item.name} quantity`;
 
         minusBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -510,9 +588,7 @@
 
     clearBtn.addEventListener("click", () => {
       selectedIds.clear();
-      items.forEach((item) => {
-        item.qty = 1;
-      });
+      items.forEach((item) => (item.qty = 1));
       renderGrid(searchInput.value);
       updateStats();
     });
@@ -526,85 +602,204 @@
         return;
       }
 
+      const company = document.getElementById("company-name").value.trim() || "COMPANY";
+      const clientName = document.getElementById("client-name").value.trim() || "Manik Dass";
+      const clientRole = document.getElementById("client-role").value.trim() || "";
+      const clientPhone = document.getElementById("client-phone").value.trim() || "";
+      const clientEmail = document.getElementById("client-email").value.trim() || "";
+      const invNo = document.getElementById("invoice-no").value.trim() || "INV-0123";
+      const invDate = document.getElementById("invoice-date").value.trim() || "25 Dec 2026";
+      const accNo = document.getElementById("account-no").value.trim() || "ACC-0123";
+      const bankName = document.getElementById("bank-name").value.trim() || "Airtel Payment Bank";
+      const bankAcNo = document.getElementById("bank-ac-no").value.trim() || "9101365871";
+      const showCheck = pdfCheckCol.checked;
+
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
       const pageW = doc.internal.pageSize.getWidth();
       const pageH = doc.internal.pageSize.getHeight();
-      const margin = 10;
-      const tableW = pageW - margin * 2;
+      const red = [200, 30, 43];
+      const dark = [24, 24, 27];
+      const muted = [100, 116, 139];
 
-      const colNumW = 12;
-      const colImgW = 38;
-      const colInfoW = tableW - colNumW - colImgW;
-      const rowH = 28;
+      // Top red ribbon accent
+      doc.setFillColor(...red);
+      doc.triangle(pageW * 0.46, 0, pageW * 0.56, 0, pageW * 0.56, 26, "F");
+      doc.setFillColor(255, 255, 255);
+      doc.circle(pageW * 0.58, 4, 22, "F");
 
-      function drawHeader(yPos) {
-        doc.setFillColor(7, 50, 106);
-        doc.rect(margin, yPos, tableW, 11, "F");
-        doc.setTextColor(255, 255, 255);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        doc.text("CASING & CAPPING ACCESSORIES", margin + 4, yPos + 7.2);
-        return yPos + 11;
+      // Brand mark + Company Name
+      doc.setDrawColor(...red);
+      doc.setLineWidth(1.5);
+      doc.circle(32, 24, 6.5);
+      doc.setFillColor(...red);
+      doc.circle(32, 24, 2.5, "F");
+
+      doc.setTextColor(...dark);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text(company.toUpperCase(), 32, 37, { align: "center" });
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(...muted);
+      doc.text("Tagline Goes Here", 32, 42, { align: "center" });
+
+      // Right INVOICE meta
+      doc.setTextColor(...red);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("INVOICE", 128, 36);
+
+      const metaRows = [
+        ["Invoice #", invNo],
+        ["Invoice Date", invDate],
+        ["Account No.", accNo]
+      ];
+      let my = 44;
+      doc.setFontSize(9.5);
+      metaRows.forEach(([k, v]) => {
+        doc.setTextColor(...dark);
+        doc.setFont("helvetica", "normal");
+        doc.text(k, 128, my);
+        doc.text(v, 165, my);
+        my += 6.5;
+      });
+
+      // Invoice To block
+      doc.setTextColor(...red);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("Invoice To:", 18, 56);
+
+      doc.setTextColor(...dark);
+      doc.setFontSize(18);
+      doc.text(clientName, 18, 65);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(clientRole, 18, 72);
+      doc.setTextColor(...muted);
+      doc.setFontSize(9.5);
+      if (clientPhone) doc.text(`Tel: ${clientPhone}`, 18, 84);
+      if (clientEmail) doc.text(`Mail: ${clientEmail}`, 18, 90);
+
+      // Payment Method block
+      doc.setTextColor(...red);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("Payment Method", 128, 69);
+
+      doc.setTextColor(...dark);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.text(`Bank Name  : ${bankName}`, 128, 76);
+      doc.text(`A/C Name   : ${clientName}`, 128, 81.5);
+      doc.text(`A/C No.    : ${bankAcNo}`, 128, 87);
+      doc.text("Branch     : Main Branch", 128, 92.5);
+
+      // Pill-shaped red table header
+      const tableX = 16;
+      const tableW = pageW - 32;
+      const headerY = 102;
+      doc.setFillColor(...red);
+      doc.roundedRect(tableX, headerY, tableW, 10.5, 5, 5, "F");
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.text("SL", tableX + 10, headerY + 6.8);
+      doc.text("ITEM IMAGE", tableX + 34, headerY + 6.8);
+      doc.text("ITEM DESCRIPTION", tableX + 68, headerY + 6.8);
+      doc.text("QTY", showCheck ? tableX + tableW - 44 : tableX + tableW - 18, headerY + 6.8, {
+        align: "center"
+      });
+      if (showCheck) {
+        doc.text("CHECK", tableX + tableW - 16, headerY + 6.8, { align: "center" });
       }
 
-      let y = drawHeader(margin);
+      // Rows
+      let y = headerY + 14;
+      const rowH = 22;
 
-      chosen.forEach((item, idx) => {
-        if (y + rowH > pageH - margin) {
+      chosen.forEach((item, i) => {
+        if (y + rowH > pageH - 56) {
           doc.addPage();
-          y = drawHeader(margin);
+          y = 22;
         }
 
-        doc.setDrawColor(60, 60, 60);
-        doc.setLineWidth(0.35);
-        doc.rect(margin, y, tableW, rowH);
-        doc.line(margin + colNumW, y, margin + colNumW, y + rowH);
-        doc.line(margin + colNumW + colImgW, y, margin + colNumW + colImgW, y + rowH);
+        // SL
+        doc.setTextColor(...dark);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10.5);
+        doc.text(String(i + 1).padStart(2, "0"), tableX + 10, y + 13);
 
-        // Index
-        doc.setTextColor(15, 23, 42);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(13);
-        doc.text(String(idx + 1), margin + colNumW / 2, y + rowH / 2 + 4.2, { align: "center" });
-
-        // First image
+        // Item Image
         const dataUrl = imageCache.get(item.file);
         if (dataUrl) {
-          doc.addImage(
-            dataUrl,
-            "JPEG",
-            margin + colNumW + 3,
-            y + 3,
-            colImgW - 6,
-            rowH - 6,
-            undefined,
-            "FAST"
-          );
+          doc.addImage(dataUrl, "JPEG", tableX + 28, y + 2, 24, rowH - 4, undefined, "FAST");
         } else {
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(7.5);
-          doc.setTextColor(100, 116, 139);
-          doc.text("No IMG", margin + colNumW + colImgW / 2, y + rowH / 2 + 2, {
-            align: "center"
-          });
+          doc.setFontSize(8);
+          doc.setTextColor(...muted);
+          doc.text("IMG", tableX + 40, y + 13, { align: "center" });
         }
 
-        // Name - Piece (no filename, no checkbox)
-        doc.setTextColor(15, 23, 42);
+        // Item Description
+        doc.setTextColor(...dark);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10.5);
+        doc.text(item.name, tableX + 68, y + 13);
+
+        // Qty
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(11.5);
-        doc.text(
-          `${item.name.toUpperCase()} - ${formatPiece(item.qty).toUpperCase()}`,
-          margin + colNumW + colImgW + 5,
-          y + rowH / 2 + 3.5
-        );
+        doc.text(formatPiece(item.qty), showCheck ? tableX + tableW - 44 : tableX + tableW - 18, y + 13, {
+          align: "center"
+        });
+
+        // Optional clean Check box (no filename)
+        if (showCheck) {
+          doc.setDrawColor(...red);
+          doc.setLineWidth(0.5);
+          doc.rect(tableX + tableW - 19, y + 8.5, 5, 5);
+        }
+
+        // Divider line
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.35);
+        doc.line(tableX, y + rowH, tableX + tableW, y + rowH);
 
         y += rowH;
       });
 
-      doc.save("casing-accessories.pdf");
+      // Terms & Authorized Sign
+      const bottomY = Math.max(y + 12, pageH - 54);
+      doc.setTextColor(...dark);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("Terms & Conditions:", 18, bottomY);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(...muted);
+      doc.text("Clean wiring, genuine accessories, and inspection at delivery.", 18, bottomY + 6);
+      doc.text("Thank you for your business with us.", 18, bottomY + 12);
+
+      doc.setTextColor(...dark);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("Authorized Sign", pageW - 46, bottomY + 10, { align: "center" });
+      doc.setDrawColor(...dark);
+      doc.line(pageW - 72, bottomY + 18, pageW - 18, bottomY + 18);
+
+      // Footer strip
+      doc.setFillColor(...red);
+      doc.rect(pageW - 55, pageH - 12, 55, 12, "F");
+      doc.setTextColor(...muted);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.text(`${clientPhone}   |   ${clientEmail}`, 18, pageH - 5);
+
+      doc.save(`${invNo}-casing-accessories.pdf`);
     });
 
     renderGrid();
