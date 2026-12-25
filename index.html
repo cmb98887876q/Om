@@ -7,10 +7,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0b1220;
-      --panel: rgba(17, 29, 51, 0.88);
-      --card: #122038;
-      --card-border: rgba(148, 163, 184, 0.22);
+      --bg: #09101d;
+      --panel: rgba(16, 28, 49, 0.9);
+      --card: #12213b;
+      --card-border: rgba(148, 163, 184, 0.2);
       --navy: #07326a;
       --accent: #ffd900;
       --accent-green: #22c55e;
@@ -27,8 +27,8 @@
     body {
       font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(255, 217, 0, 0.12), transparent 40%),
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(255, 217, 0, 0.14), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -40,18 +40,18 @@
 
     .app {
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       background: var(--panel);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48);
     }
 
     .top-header {
-      padding: 20px 22px;
-      background: linear-gradient(135deg, rgba(7, 50, 106, 0.92), rgba(15, 23, 42, 0.95));
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(7, 50, 106, 0.95), rgba(15, 23, 42, 0.96));
       border-bottom: 1px solid var(--card-border);
       display: flex;
       flex-wrap: wrap;
@@ -61,7 +61,7 @@
     }
 
     .title-group h1 {
-      font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
       font-weight: 800;
       font-style: italic;
       letter-spacing: 0.2px;
@@ -72,64 +72,76 @@
     }
 
     .title-group p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 3px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(255, 217, 0, 0.12);
+      border: 1px solid rgba(255, 217, 0, 0.35);
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .pill.green {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.35);
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 14px 22px;
-      background: rgba(9, 16, 30, 0.55);
+      padding: 14px 24px;
+      background: rgba(8, 15, 28, 0.65);
       border-bottom: 1px solid var(--card-border);
       align-items: center;
     }
 
     .search-input {
       flex: 1;
-      min-width: 200px;
-      background: #0d182b;
+      min-width: 210px;
+      background: #0c172a;
       border: 1px solid var(--card-border);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 13px;
+      border-radius: 11px;
+      padding: 10px 14px;
       font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
     .search-input:focus {
       border-color: var(--accent);
     }
 
-    .pill {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: rgba(255, 217, 0, 0.12);
-      border: 1px solid rgba(255, 217, 0, 0.35);
-      padding: 7px 12px;
-      border-radius: 999px;
-    }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 14px;
-      padding: 18px 22px;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 15px;
+      padding: 20px 24px;
     }
 
     .card {
       background: var(--card);
       border: 1.5px solid var(--card-border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-      position: relative;
     }
 
     .card:hover {
@@ -139,16 +151,16 @@
 
     .card.selected {
       border-color: var(--accent-green);
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
     }
 
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
-      background: rgba(7, 50, 106, 0.55);
-      font-size: 0.78rem;
+      padding: 9px 12px;
+      background: rgba(7, 50, 106, 0.62);
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
@@ -160,13 +172,12 @@
     }
 
     .thumb-wrap {
-      height: 112px;
+      height: 118px;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
-      position: relative;
+      padding: 10px;
     }
 
     .thumb-wrap img {
@@ -177,8 +188,8 @@
 
     .fallback {
       display: none;
-      font-size: 0.76rem;
-      color: #334155;
+      font-size: 0.78rem;
+      color: #475569;
       text-align: center;
       font-weight: 600;
     }
@@ -192,48 +203,74 @@
     }
 
     .card-meta {
-      padding: 10px 11px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
     }
 
     .card-title {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
-    .card-sub {
+    .qty-stepper {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
-      color: var(--muted);
+      justify-content: space-between;
+      background: rgba(9, 16, 29, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 4px;
     }
 
-    .qty-tag {
-      background: var(--accent);
-      color: #0f172a;
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 217, 0, 0.16);
+      color: var(--accent);
+      font-size: 1.05rem;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.7rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .qty-btn:hover {
+      background: rgba(255, 217, 0, 0.28);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.94);
+    }
+
+    .qty-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      padding: 0 6px;
+      user-select: none;
     }
 
     .bottom-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
-      padding: 15px 22px;
-      background: rgba(9, 16, 30, 0.75);
+      padding: 16px 24px;
+      background: rgba(8, 15, 28, 0.82);
       border-top: 1px solid var(--card-border);
     }
 
     .footer-note {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
       font-style: italic;
     }
@@ -241,20 +278,20 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 10px;
     }
 
-    button {
+    .action-btn {
       border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border-radius: 11px;
+      padding: 10px 17px;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    button:active {
+    .action-btn:active {
       transform: scale(0.98);
     }
 
@@ -278,9 +315,12 @@
     <header class="top-header">
       <div class="title-group">
         <h1>Casing &amp; Capping <span>Accessories</span></h1>
-        <p>Select items to generate a checklist-style PDF (Image &rarr; Name &rarr; Box)</p>
+        <p>Adjust piece count with + / - and generate a clean PDF (Image &rarr; Name - Piece)</p>
       </div>
-      <div class="pill" id="count-pill">0 Selected</div>
+      <div class="stats-row">
+        <div class="pill" id="count-pill">0 Selected</div>
+        <div class="pill green" id="total-pieces-pill">0 Pieces</div>
+      </div>
     </header>
 
     <div class="toolbar">
@@ -288,9 +328,9 @@
         type="text"
         class="search-input"
         id="search-input"
-        placeholder="Search item or file (e.g. ffff.jpg, Junction)..."
+        placeholder="Search accessory (e.g. Angle, Junction, Base)..."
       />
-      <button type="button" class="btn-ghost" id="toggle-all-btn">Select All</button>
+      <button type="button" class="action-btn btn-ghost" id="toggle-all-btn">Select All</button>
     </div>
 
     <section class="grid" id="items-grid"></section>
@@ -298,32 +338,40 @@
     <footer class="bottom-bar">
       <span class="footer-note">Clean Wiring &bull; Professional Finish</span>
       <div class="btn-row">
-        <button type="button" class="btn-ghost" id="clear-btn">Clear</button>
-        <button type="button" class="btn-pdf" id="generate-pdf-btn">Generate Checklist PDF</button>
+        <button type="button" class="action-btn btn-ghost" id="clear-btn">Clear</button>
+        <button type="button" class="action-btn btn-pdf" id="generate-pdf-btn">Generate PDF</button>
       </div>
     </footer>
   </div>
 
   <script>
     const items = [
-      { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: "1 Piece" },
-      { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: "1 Piece" },
-      { id: 3, name: "External Angle (90° Bend)", file: "ffff2.jpg", qty: "1 Piece" },
-      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: "1 Piece" }
+      { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: 1 },
+      { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: 1 },
+      { id: 3, name: "External Angle (90° Bend)", file: "ffff2.jpg", qty: 1 },
+      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: 1 }
     ];
 
     const selectedIds = new Set();
     const gridEl = document.getElementById("items-grid");
     const countPill = document.getElementById("count-pill");
+    const totalPiecesPill = document.getElementById("total-pieces-pill");
     const searchInput = document.getElementById("search-input");
     const toggleAllBtn = document.getElementById("toggle-all-btn");
     const clearBtn = document.getElementById("clear-btn");
     const generatePdfBtn = document.getElementById("generate-pdf-btn");
-
     const imageCache = new Map();
 
-    function updateCount() {
+    function formatPiece(qty) {
+      return `${qty} ${qty === 1 ? "Piece" : "Pieces"}`;
+    }
+
+    function updateStats() {
       countPill.textContent = `${selectedIds.size} Selected`;
+      const totalPieces = items
+        .filter((item) => selectedIds.has(item.id))
+        .reduce((sum, item) => sum + item.qty, 0);
+      totalPiecesPill.textContent = formatPiece(totalPieces);
       toggleAllBtn.textContent =
         selectedIds.size === items.length ? "Deselect All" : "Select All";
     }
@@ -332,10 +380,7 @@
       const q = filterText.trim().toLowerCase();
       gridEl.innerHTML = "";
 
-      const filtered = items.filter(
-        (item) =>
-          item.name.toLowerCase().includes(q) || item.file.toLowerCase().includes(q)
-      );
+      const filtered = items.filter((item) => item.name.toLowerCase().includes(q));
 
       filtered.forEach((item) => {
         const card = document.createElement("article");
@@ -360,7 +405,7 @@
 
         const fallback = document.createElement("div");
         fallback.className = "fallback";
-        fallback.textContent = `Missing: ${item.file}`;
+        fallback.textContent = "Image unavailable";
 
         img.addEventListener("load", () => {
           try {
@@ -384,13 +429,51 @@
 
         const meta = document.createElement("div");
         meta.className = "card-meta";
-        meta.innerHTML = `
-          <div class="card-title">${item.name}</div>
-          <div class="card-sub">
-            <span>${item.file}</span>
-            <span class="qty-tag">${item.qty}</span>
-          </div>
-        `;
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.name;
+
+        const stepper = document.createElement("div");
+        stepper.className = "qty-stepper";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "qty-btn";
+        minusBtn.textContent = "−";
+        minusBtn.ariaLabel = `Decrease ${item.name} quantity`;
+
+        const qtyLabel = document.createElement("span");
+        qtyLabel.className = "qty-label";
+        qtyLabel.textContent = formatPiece(item.qty);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "qty-btn";
+        plusBtn.textContent = "+";
+        plusBtn.ariaLabel = `Increase ${item.name} quantity`;
+
+        minusBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          item.qty = Math.max(1, item.qty - 1);
+          renderGrid(searchInput.value);
+          updateStats();
+        });
+
+        plusBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          item.qty += 1;
+          selectedIds.add(item.id);
+          renderGrid(searchInput.value);
+          updateStats();
+        });
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(qtyLabel);
+        stepper.appendChild(plusBtn);
+
+        meta.appendChild(title);
+        meta.appendChild(stepper);
 
         const toggle = () => {
           if (selectedIds.has(item.id)) {
@@ -399,7 +482,7 @@
             selectedIds.add(item.id);
           }
           renderGrid(searchInput.value);
-          updateCount();
+          updateStats();
         };
 
         card.addEventListener("click", (e) => {
@@ -422,13 +505,16 @@
         items.forEach((item) => selectedIds.add(item.id));
       }
       renderGrid(searchInput.value);
-      updateCount();
+      updateStats();
     });
 
     clearBtn.addEventListener("click", () => {
       selectedIds.clear();
+      items.forEach((item) => {
+        item.qty = 1;
+      });
       renderGrid(searchInput.value);
-      updateCount();
+      updateStats();
     });
 
     searchInput.addEventListener("input", () => renderGrid(searchInput.value));
@@ -436,7 +522,7 @@
     generatePdfBtn.addEventListener("click", () => {
       const chosen = items.filter((item) => selectedIds.has(item.id));
       if (chosen.length === 0) {
-        alert("Kam se kam 1 image select karein.");
+        alert("Kam se kam 1 item select karein.");
         return;
       }
 
@@ -448,25 +534,18 @@
       const margin = 10;
       const tableW = pageW - margin * 2;
 
-      // Columns matching checklist style: # | Image | Name & Details | Checkbox
       const colNumW = 12;
-      const colImgW = 34;
-      const colBoxW = 18;
-      const colNameW = tableW - colNumW - colImgW - colBoxW;
+      const colImgW = 38;
+      const colInfoW = tableW - colNumW - colImgW;
       const rowH = 28;
 
       function drawHeader(yPos) {
-        doc.setFillColor(20, 20, 20);
+        doc.setFillColor(7, 50, 106);
         doc.rect(margin, yPos, tableW, 11, "F");
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(11);
-        doc.text("CASING & CAPPING ACCESSORIES CHECKLIST", margin + 4, yPos + 7.2);
-
-        // Checkbox icon in header
-        doc.setDrawColor(255, 255, 255);
-        doc.setLineWidth(0.6);
-        doc.rect(margin + tableW - 13, yPos + 2.5, 6, 6);
+        doc.text("CASING & CAPPING ACCESSORIES", margin + 4, yPos + 7.2);
         return yPos + 11;
       }
 
@@ -480,21 +559,17 @@
 
         doc.setDrawColor(60, 60, 60);
         doc.setLineWidth(0.35);
-
-        // Outer row
         doc.rect(margin, y, tableW, rowH);
-        // Column dividers
         doc.line(margin + colNumW, y, margin + colNumW, y + rowH);
         doc.line(margin + colNumW + colImgW, y, margin + colNumW + colImgW, y + rowH);
-        doc.line(margin + tableW - colBoxW, y, margin + tableW - colBoxW, y + rowH);
 
-        // 1. Index number
+        // Index
         doc.setTextColor(15, 23, 42);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(13);
         doc.text(String(idx + 1), margin + colNumW / 2, y + rowH / 2 + 4.2, { align: "center" });
 
-        // 2. Image first
+        // First image
         const dataUrl = imageCache.get(item.file);
         if (dataUrl) {
           doc.addImage(
@@ -516,33 +591,24 @@
           });
         }
 
-        // 3. Name & metadata
+        // Name - Piece (no filename, no checkbox)
         doc.setTextColor(15, 23, 42);
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        doc.text(item.name.toUpperCase(), margin + colNumW + colImgW + 4, y + 10);
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(9);
-        doc.setTextColor(71, 85, 105);
-        doc.text(`• File: ${item.file}   • Qty: ${item.qty}`, margin + colNumW + colImgW + 4, y + 18);
-
-        // 4. Empty checklist square box
-        const boxSize = 8;
-        const boxX = margin + tableW - colBoxW / 2 - boxSize / 2;
-        const boxY = y + rowH / 2 - boxSize / 2;
-        doc.setDrawColor(30, 41, 59);
-        doc.setLineWidth(0.6);
-        doc.rect(boxX, boxY, boxSize, boxSize);
+        doc.setFontSize(11.5);
+        doc.text(
+          `${item.name.toUpperCase()} - ${formatPiece(item.qty).toUpperCase()}`,
+          margin + colNumW + colImgW + 5,
+          y + rowH / 2 + 3.5
+        );
 
         y += rowH;
       });
 
-      doc.save("casing-accessories-checklist.pdf");
+      doc.save("casing-accessories.pdf");
     });
 
     renderGrid();
-    updateCount();
+    updateStats();
   </script>
 </body>
 </html>
