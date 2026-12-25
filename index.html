@@ -49,9 +49,10 @@
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48);
     }
 
+    /* Top Header with Three-Lines Menu */
     .top-header {
-      padding: 20px 24px;
-      background: linear-gradient(135deg, rgba(127, 17, 29, 0.92), rgba(15, 23, 42, 0.96));
+      padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(127, 17, 29, 0.94), rgba(15, 23, 42, 0.97));
       border-bottom: 1px solid var(--card-border);
       display: flex;
       flex-wrap: wrap;
@@ -60,8 +61,89 @@
       justify-content: space-between;
     }
 
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(9, 16, 29, 0.55);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 217, 0, 0.18);
+      border-color: rgba(255, 217, 0, 0.55);
+    }
+
+    .menu-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hamburger {
+      width: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2.2px;
+      width: 100%;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .brand-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--crimson);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .brand-logo-box.missing img {
+      display: none;
+    }
+
+    .brand-logo-box.missing .brand-logo-fallback {
+      display: block;
+    }
+
     .title-group h1 {
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-size: clamp(1.18rem, 2.3vw, 1.65rem);
       font-weight: 800;
       font-style: italic;
     }
@@ -71,9 +153,9 @@
     }
 
     .title-group p {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: #e2e8f0;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .stats-row {
@@ -83,12 +165,12 @@
     }
 
     .pill {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent);
       background: rgba(255, 217, 0, 0.14);
       border: 1px solid rgba(255, 217, 0, 0.35);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
     }
 
@@ -98,12 +180,117 @@
       border-color: rgba(34, 197, 94, 0.35);
     }
 
-    .details-panel {
-      padding: 16px 24px;
-      background: rgba(9, 16, 30, 0.65);
+    /* Slide-out Drawer for All Details */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.65);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(410px, 92vw);
+      height: 100vh;
+      background: #0d172a;
+      border-right: 1px solid var(--card-border);
+      box-shadow: 18px 0 50px rgba(0, 0, 0, 0.55);
+      transform: translateX(-100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(127, 17, 29, 0.92), rgba(15, 23, 42, 0.96));
       border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(9, 16, 29, 0.55);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .drawer-section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: rgba(18, 33, 59, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .summary-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .summary-box strong {
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 
@@ -122,12 +309,12 @@
     }
 
     .field input {
-      background: #0c172a;
+      background: #12213b;
       border: 1px solid var(--card-border);
       color: var(--text);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
       outline: none;
     }
 
@@ -135,11 +322,18 @@
       border-color: var(--accent);
     }
 
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      gap: 8px;
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 14px 24px;
+      padding: 14px 22px;
       background: rgba(8, 15, 28, 0.55);
       border-bottom: 1px solid var(--card-border);
       align-items: center;
@@ -179,7 +373,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 15px;
-      padding: 20px 24px;
+      padding: 20px 22px;
     }
 
     .card {
@@ -304,7 +498,7 @@
       gap: 12px;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 24px;
+      padding: 16px 22px;
       background: rgba(8, 15, 28, 0.85);
       border-top: 1px solid var(--card-border);
     }
@@ -328,6 +522,8 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      flex: 1;
+      white-space: nowrap;
     }
 
     .btn-ghost {
@@ -343,60 +539,106 @@
   </style>
 </head>
 <body>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <aside class="drawer" id="details-drawer" aria-label="All Details Menu">
+    <div class="drawer-head">
+      <h2>All Details &amp; Settings</h2>
+      <button type="button" class="close-btn" id="close-drawer-btn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-section-title">Live Summary</div>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span>Selected Items</span>
+            <strong id="drawer-selected">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>Total Pieces</span>
+            <strong id="drawer-pieces">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="drawer-section-title">Company &amp; Invoice Details</div>
+        <div class="details-grid">
+          <div class="field">
+            <label for="company-name">Company Name</label>
+            <input id="company-name" value="COMPANY" />
+          </div>
+          <div class="field">
+            <label for="client-name">Invoice To</label>
+            <input id="client-name" value="Manik Dass" />
+          </div>
+          <div class="field">
+            <label for="client-role">Role / Address</label>
+            <input id="client-role" value="Managing Director, Assam" />
+          </div>
+          <div class="field">
+            <label for="client-phone">Phone</label>
+            <input id="client-phone" value="6901758002" />
+          </div>
+          <div class="field">
+            <label for="client-email">Email</label>
+            <input id="client-email" value="melectrician.assam@gmail.com" />
+          </div>
+          <div class="field">
+            <label for="invoice-no">Invoice #</label>
+            <input id="invoice-no" value="INV-0123" />
+          </div>
+          <div class="field">
+            <label for="invoice-date">Invoice Date</label>
+            <input id="invoice-date" value="25 Dec 2026" />
+          </div>
+          <div class="field">
+            <label for="account-no">Account No.</label>
+            <input id="account-no" value="ACC-0123" />
+          </div>
+          <div class="field">
+            <label for="bank-name">Bank Name</label>
+            <input id="bank-name" value="Airtel Payment Bank" />
+          </div>
+          <div class="field">
+            <label for="bank-ac-no">Bank A/C No.</label>
+            <input id="bank-ac-no" value="9101365871" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="action-btn btn-ghost" id="drawer-clear-btn">Reset</button>
+      <button type="button" class="action-btn btn-pdf" id="drawer-pdf-btn">Generate PDF</button>
+    </div>
+  </aside>
+
   <div class="app">
     <header class="top-header">
-      <div class="title-group">
-        <h1>Casing &amp; Capping <span>Accessories</span></h1>
-        <p>Invoice-style PDF builder with editable header, payment &amp; item quantities</p>
+      <div class="brand-left">
+        <button type="button" class="menu-btn" id="open-drawer-btn" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div class="brand-logo-box" id="brand-logo-box">
+          <img id="company-logo-img" src="1798197896494.png" alt="Company Logo" />
+          <div class="brand-logo-fallback">LOGO</div>
+        </div>
+        <div class="title-group">
+          <h1>Casing &amp; Capping <span>Accessories</span></h1>
+          <p>Tap the three lines for all invoice, client &amp; payment details</p>
+        </div>
       </div>
       <div class="stats-row">
         <div class="pill" id="count-pill">0 Selected</div>
         <div class="pill green" id="total-pieces-pill">0 Pieces</div>
       </div>
     </header>
-
-    <section class="details-panel" aria-label="Invoice details">
-      <div class="field">
-        <label for="company-name">Company Name</label>
-        <input id="company-name" value="COMPANY" />
-      </div>
-      <div class="field">
-        <label for="client-name">Invoice To</label>
-        <input id="client-name" value="Manik Dass" />
-      </div>
-      <div class="field">
-        <label for="client-role">Role / Address</label>
-        <input id="client-role" value="Managing Director, Assam" />
-      </div>
-      <div class="field">
-        <label for="client-phone">Phone</label>
-        <input id="client-phone" value="6901758002" />
-      </div>
-      <div class="field">
-        <label for="client-email">Email</label>
-        <input id="client-email" value="melectrician.assam@gmail.com" />
-      </div>
-      <div class="field">
-        <label for="invoice-no">Invoice #</label>
-        <input id="invoice-no" value="INV-0123" />
-      </div>
-      <div class="field">
-        <label for="invoice-date">Invoice Date</label>
-        <input id="invoice-date" value="25 Dec 2026" />
-      </div>
-      <div class="field">
-        <label for="account-no">Account No.</label>
-        <input id="account-no" value="ACC-0123" />
-      </div>
-      <div class="field">
-        <label for="bank-name">Bank Name</label>
-        <input id="bank-name" value="Airtel Payment Bank" />
-      </div>
-      <div class="field">
-        <label for="bank-ac-no">Bank A/C No.</label>
-        <input id="bank-ac-no" value="9101365871" />
-      </div>
-    </section>
 
     <div class="toolbar">
       <input
@@ -424,6 +666,8 @@
   </div>
 
   <script>
+    const LOGO_FILE = "1798197896494.png";
+
     const items = [
       { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: 1 },
       { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: 1 },
@@ -435,23 +679,74 @@
     const gridEl = document.getElementById("items-grid");
     const countPill = document.getElementById("count-pill");
     const totalPiecesPill = document.getElementById("total-pieces-pill");
+    const drawerSelected = document.getElementById("drawer-selected");
+    const drawerPieces = document.getElementById("drawer-pieces");
     const searchInput = document.getElementById("search-input");
     const toggleAllBtn = document.getElementById("toggle-all-btn");
     const clearBtn = document.getElementById("clear-btn");
+    const drawerClearBtn = document.getElementById("drawer-clear-btn");
     const generatePdfBtn = document.getElementById("generate-pdf-btn");
+    const drawerPdfBtn = document.getElementById("drawer-pdf-btn");
     const pdfCheckCol = document.getElementById("pdf-check-col");
+    const logoBox = document.getElementById("brand-logo-box");
+    const logoImg = document.getElementById("company-logo-img");
+    const openDrawerBtn = document.getElementById("open-drawer-btn");
+    const closeDrawerBtn = document.getElementById("close-drawer-btn");
+    const drawer = document.getElementById("details-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
     const imageCache = new Map();
+
+    function setDrawerOpen(isOpen) {
+      drawer.classList.toggle("open", isOpen);
+      backdrop.classList.toggle("open", isOpen);
+      openDrawerBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    openDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawerOpen(false));
+    backdrop.addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    });
+
+    function cacheImageElement(imgEl, key, preserveAlpha = false) {
+      try {
+        if (!imgEl.complete || imgEl.naturalWidth === 0) return;
+        const canvas = document.createElement("canvas");
+        canvas.width = imgEl.naturalWidth;
+        canvas.height = imgEl.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        if (!preserveAlpha) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(imgEl, 0, 0);
+        const mime = preserveAlpha ? "image/png" : "image/jpeg";
+        imageCache.set(key, {
+          dataUrl: canvas.toDataURL(mime, 0.94),
+          format: preserveAlpha ? "PNG" : "JPEG"
+        });
+      } catch (_) {}
+    }
+
+    logoImg.addEventListener("load", () => {
+      logoBox.classList.remove("missing");
+      cacheImageElement(logoImg, LOGO_FILE, true);
+    });
+    logoImg.addEventListener("error", () => logoBox.classList.add("missing"));
 
     function formatPiece(qty) {
       return `${qty} ${qty === 1 ? "Piece" : "Pieces"}`;
     }
 
     function updateStats() {
-      countPill.textContent = `${selectedIds.size} Selected`;
       const totalPieces = items
         .filter((item) => selectedIds.has(item.id))
         .reduce((sum, item) => sum + item.qty, 0);
+      countPill.textContent = `${selectedIds.size} Selected`;
       totalPiecesPill.textContent = formatPiece(totalPieces);
+      drawerSelected.textContent = String(selectedIds.size);
+      drawerPieces.textContent = String(totalPieces);
       toggleAllBtn.textContent =
         selectedIds.size === items.length ? "Deselect All" : "Select All";
     }
@@ -487,22 +782,8 @@
         fallback.className = "fallback";
         fallback.textContent = "Image unavailable";
 
-        img.addEventListener("load", () => {
-          try {
-            const canvas = document.createElement("canvas");
-            canvas.width = img.naturalWidth;
-            canvas.height = img.naturalHeight;
-            const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0);
-            imageCache.set(item.file, canvas.toDataURL("image/jpeg", 0.92));
-          } catch (_) {}
-        });
-
-        img.addEventListener("error", () => {
-          thumbWrap.classList.add("missing");
-        });
+        img.addEventListener("load", () => cacheImageElement(img, item.file, false));
+        img.addEventListener("error", () => thumbWrap.classList.add("missing"));
 
         thumbWrap.appendChild(img);
         thumbWrap.appendChild(fallback);
@@ -576,6 +857,13 @@
       });
     }
 
+    function resetSelection() {
+      selectedIds.clear();
+      items.forEach((item) => (item.qty = 1));
+      renderGrid(searchInput.value);
+      updateStats();
+    }
+
     toggleAllBtn.addEventListener("click", () => {
       if (selectedIds.size === items.length) {
         selectedIds.clear();
@@ -586,16 +874,11 @@
       updateStats();
     });
 
-    clearBtn.addEventListener("click", () => {
-      selectedIds.clear();
-      items.forEach((item) => (item.qty = 1));
-      renderGrid(searchInput.value);
-      updateStats();
-    });
-
+    clearBtn.addEventListener("click", resetSelection);
+    drawerClearBtn.addEventListener("click", resetSelection);
     searchInput.addEventListener("input", () => renderGrid(searchInput.value));
 
-    generatePdfBtn.addEventListener("click", () => {
+    function generatePdf() {
       const chosen = items.filter((item) => selectedIds.has(item.id));
       if (chosen.length === 0) {
         alert("Kam se kam 1 item select karein.");
@@ -629,21 +912,26 @@
       doc.setFillColor(255, 255, 255);
       doc.circle(pageW * 0.58, 4, 22, "F");
 
-      // Brand mark + Company Name
-      doc.setDrawColor(...red);
-      doc.setLineWidth(1.5);
-      doc.circle(32, 24, 6.5);
-      doc.setFillColor(...red);
-      doc.circle(32, 24, 2.5, "F");
+      // Company logo
+      const logoEntry = imageCache.get(LOGO_FILE);
+      if (logoEntry) {
+        doc.addImage(logoEntry.dataUrl, logoEntry.format, 22, 13, 20, 20, undefined, "FAST");
+      } else {
+        doc.setDrawColor(...red);
+        doc.setLineWidth(1.5);
+        doc.circle(32, 23, 6.5);
+        doc.setFillColor(...red);
+        doc.circle(32, 23, 2.5, "F");
+      }
 
       doc.setTextColor(...dark);
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(16);
-      doc.text(company.toUpperCase(), 32, 37, { align: "center" });
+      doc.setFontSize(15);
+      doc.text(company.toUpperCase(), 32, 39, { align: "center" });
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       doc.setTextColor(...muted);
-      doc.text("Tagline Goes Here", 32, 42, { align: "center" });
+      doc.text("Tagline Goes Here", 32, 44, { align: "center" });
 
       // Right INVOICE meta
       doc.setTextColor(...red);
@@ -728,42 +1016,36 @@
           y = 22;
         }
 
-        // SL
         doc.setTextColor(...dark);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(10.5);
         doc.text(String(i + 1).padStart(2, "0"), tableX + 10, y + 13);
 
-        // Item Image
-        const dataUrl = imageCache.get(item.file);
-        if (dataUrl) {
-          doc.addImage(dataUrl, "JPEG", tableX + 28, y + 2, 24, rowH - 4, undefined, "FAST");
+        const imgEntry = imageCache.get(item.file);
+        if (imgEntry) {
+          doc.addImage(imgEntry.dataUrl, imgEntry.format, tableX + 28, y + 2, 24, rowH - 4, undefined, "FAST");
         } else {
           doc.setFontSize(8);
           doc.setTextColor(...muted);
           doc.text("IMG", tableX + 40, y + 13, { align: "center" });
         }
 
-        // Item Description
         doc.setTextColor(...dark);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(10.5);
         doc.text(item.name, tableX + 68, y + 13);
 
-        // Qty
         doc.setFont("helvetica", "bold");
         doc.text(formatPiece(item.qty), showCheck ? tableX + tableW - 44 : tableX + tableW - 18, y + 13, {
           align: "center"
         });
 
-        // Optional clean Check box (no filename)
         if (showCheck) {
           doc.setDrawColor(...red);
           doc.setLineWidth(0.5);
           doc.rect(tableX + tableW - 19, y + 8.5, 5, 5);
         }
 
-        // Divider line
         doc.setDrawColor(226, 232, 240);
         doc.setLineWidth(0.35);
         doc.line(tableX, y + rowH, tableX + tableW, y + rowH);
@@ -800,6 +1082,12 @@
       doc.text(`${clientPhone}   |   ${clientEmail}`, 18, pageH - 5);
 
       doc.save(`${invNo}-casing-accessories.pdf`);
+    }
+
+    generatePdfBtn.addEventListener("click", generatePdf);
+    drawerPdfBtn.addEventListener("click", () => {
+      setDrawerOpen(false);
+      generatePdf();
     });
 
     renderGrid();
