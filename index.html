@@ -13,7 +13,8 @@
       --card-border: rgba(148, 163, 184, 0.2);
       --crimson: #c81e2b;
       --accent: #ffd900;
-      --accent-green: #22c55e;
+      --selected-border: rgba(255, 255, 255, 0.48);
+      --selected-bg: #172a4a;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -22,6 +23,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -49,7 +51,6 @@
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48);
     }
 
-    /* Top Header with Three-Lines Menu */
     .top-header {
       padding: 18px 22px;
       background: linear-gradient(135deg, rgba(127, 17, 29, 0.94), rgba(15, 23, 42, 0.97));
@@ -77,17 +78,13 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      outline: none;
+      transition: background-color 0.15s ease;
       flex-shrink: 0;
     }
 
     .menu-btn:hover {
-      background: rgba(255, 217, 0, 0.18);
-      border-color: rgba(255, 217, 0, 0.55);
-    }
-
-    .menu-btn:active {
-      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .hamburger {
@@ -123,6 +120,8 @@
       max-height: 100%;
       object-fit: contain;
       display: block;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .brand-logo-fallback {
@@ -174,10 +173,10 @@
       border-radius: 999px;
     }
 
-    .pill.green {
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.16);
-      border-color: rgba(34, 197, 94, 0.35);
+    .pill.neutral {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     /* Slide-out Drawer for All Details */
@@ -242,6 +241,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
+      outline: none;
     }
 
     .drawer-body {
@@ -352,7 +352,7 @@
     }
 
     .search-input:focus {
-      border-color: var(--accent);
+      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .toggle-chip {
@@ -376,25 +376,33 @@
       padding: 20px 22px;
     }
 
+    /* Zero click/press/focus flash on cards and images */
     .card {
       background: var(--card);
-      border: 1.5px solid var(--card-border);
-      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
+      outline: none;
+      user-select: none;
       display: flex;
       flex-direction: column;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card:focus,
+    .card:active {
+      outline: none;
+      box-shadow: none;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 217, 0, 0.55);
+      border-color: rgba(148, 163, 184, 0.42);
     }
 
     .card.selected {
-      border-color: var(--accent-green);
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
+      background: var(--selected-bg);
+      border-color: var(--selected-border);
     }
 
     .card-top {
@@ -402,16 +410,22 @@
       align-items: center;
       justify-content: space-between;
       padding: 9px 12px;
-      background: rgba(200, 30, 43, 0.24);
+      background: rgba(15, 23, 42, 0.55);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       font-size: 0.8rem;
       font-weight: 700;
     }
 
+    .card.selected .card-top {
+      background: rgba(200, 30, 43, 0.22);
+    }
+
     .card-check {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent-green);
+      width: 16px;
+      height: 16px;
+      accent-color: var(--crimson);
       cursor: pointer;
+      outline: none;
     }
 
     .thumb-wrap {
@@ -421,12 +435,16 @@
       align-items: center;
       justify-content: center;
       padding: 10px;
+      pointer-events: none;
     }
 
     .thumb-wrap img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
     }
 
     .fallback {
@@ -464,29 +482,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(9, 16, 29, 0.72);
+      background: rgba(9, 16, 29, 0.65);
       border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 4px;
+      border-radius: 9px;
+      padding: 3px;
     }
 
     .qty-btn {
       width: 30px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: 7px;
       border: none;
-      background: rgba(255, 217, 0, 0.16);
-      color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 700;
       display: grid;
       place-items: center;
       cursor: pointer;
+      outline: none;
+      transition: background-color 0.14s ease;
+    }
+
+    .qty-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .qty-label {
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text);
       padding: 0 6px;
       user-select: none;
@@ -522,8 +546,10 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      outline: none;
       flex: 1;
       white-space: nowrap;
+      transition: background-color 0.15s ease;
     }
 
     .btn-ghost {
@@ -531,10 +557,17 @@
       color: var(--text);
     }
 
+    .btn-ghost:hover {
+      background: rgba(148, 163, 184, 0.26);
+    }
+
     .btn-pdf {
-      background: linear-gradient(135deg, var(--crimson), #991b1b);
+      background: var(--crimson);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(200, 30, 43, 0.35);
+    }
+
+    .btn-pdf:hover {
+      background: #a81722;
     }
   </style>
 </head>
@@ -636,7 +669,7 @@
       </div>
       <div class="stats-row">
         <div class="pill" id="count-pill">0 Selected</div>
-        <div class="pill green" id="total-pieces-pill">0 Pieces</div>
+        <div class="pill neutral" id="total-pieces-pill">0 Pieces</div>
       </div>
     </header>
 
@@ -672,7 +705,12 @@
       { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: 1 },
       { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: 1 },
       { id: 3, name: "External Angle (90° Bend)", file: "ffff2.jpg", qty: 1 },
-      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: 1 }
+      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: 1 },
+      { id: 5, name: "Accessory 5", file: "ffff4.jpg", qty: 1 },
+      { id: 6, name: "Accessory 6", file: "ffff5.jpg", qty: 1 },
+      { id: 7, name: "Accessory 7", file: "ffff6.jpg", qty: 1 },
+      { id: 8, name: "Accessory 8", file: "ffff7.jpg", qty: 1 },
+      { id: 9, name: "Accessory 9", file: "ffff8.jpg", qty: 1 }
     ];
 
     const selectedIds = new Set();
@@ -777,12 +815,16 @@
         const img = document.createElement("img");
         img.src = item.file;
         img.alt = item.name;
+        img.draggable = false;
 
         const fallback = document.createElement("div");
         fallback.className = "fallback";
         fallback.textContent = "Image unavailable";
 
-        img.addEventListener("load", () => cacheImageElement(img, item.file, false));
+        img.addEventListener("load", () => {
+          thumbWrap.classList.remove("missing");
+          cacheImageElement(img, item.file, false);
+        });
         img.addEventListener("error", () => thumbWrap.classList.add("missing"));
 
         thumbWrap.appendChild(img);
@@ -906,13 +948,11 @@
       const dark = [24, 24, 27];
       const muted = [100, 116, 139];
 
-      // Top red ribbon accent
       doc.setFillColor(...red);
       doc.triangle(pageW * 0.46, 0, pageW * 0.56, 0, pageW * 0.56, 26, "F");
       doc.setFillColor(255, 255, 255);
       doc.circle(pageW * 0.58, 4, 22, "F");
 
-      // Company logo
       const logoEntry = imageCache.get(LOGO_FILE);
       if (logoEntry) {
         doc.addImage(logoEntry.dataUrl, logoEntry.format, 22, 13, 20, 20, undefined, "FAST");
@@ -933,7 +973,6 @@
       doc.setTextColor(...muted);
       doc.text("Tagline Goes Here", 32, 44, { align: "center" });
 
-      // Right INVOICE meta
       doc.setTextColor(...red);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(15);
@@ -954,7 +993,6 @@
         my += 6.5;
       });
 
-      // Invoice To block
       doc.setTextColor(...red);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10.5);
@@ -972,7 +1010,6 @@
       if (clientPhone) doc.text(`Tel: ${clientPhone}`, 18, 84);
       if (clientEmail) doc.text(`Mail: ${clientEmail}`, 18, 90);
 
-      // Payment Method block
       doc.setTextColor(...red);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10.5);
@@ -986,7 +1023,6 @@
       doc.text(`A/C No.    : ${bankAcNo}`, 128, 87);
       doc.text("Branch     : Main Branch", 128, 92.5);
 
-      // Pill-shaped red table header
       const tableX = 16;
       const tableW = pageW - 32;
       const headerY = 102;
@@ -1006,7 +1042,6 @@
         doc.text("CHECK", tableX + tableW - 16, headerY + 6.8, { align: "center" });
       }
 
-      // Rows
       let y = headerY + 14;
       const rowH = 22;
 
@@ -1053,7 +1088,6 @@
         y += rowH;
       });
 
-      // Terms & Authorized Sign
       const bottomY = Math.max(y + 12, pageH - 54);
       doc.setTextColor(...dark);
       doc.setFont("helvetica", "bold");
@@ -1073,7 +1107,6 @@
       doc.setDrawColor(...dark);
       doc.line(pageW - 72, bottomY + 18, pageW - 18, bottomY + 18);
 
-      // Footer strip
       doc.setFillColor(...red);
       doc.rect(pageW - 55, pageH - 12, 55, 12, "F");
       doc.setTextColor(...muted);
