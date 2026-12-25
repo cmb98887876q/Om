@@ -3,520 +3,546 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PNG & JPG Folder Checklist</title>
+  <title>Casing & Capping Accessories — PDF Builder</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    :root { 
-      --navy: #073061;
-      --navy-dark: #042042;
-      --yellow: #ffd400;
-      --bg: #eef3f8;
-      --white: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(17, 29, 51, 0.88);
+      --card: #122038;
+      --card-border: rgba(148, 163, 184, 0.22);
+      --navy: #07326a;
+      --accent: #ffd900;
+      --accent-green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 20px; }
 
-    .banner-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .banner-line { flex: 1; height: 3px; background: var(--navy); border-radius: 999px; }
-    .banner-pill {
-      background: linear-gradient(180deg, #0a3c78, var(--navy-dark));
-      color: #fff;
-      padding: 10px 26px;
-      border-radius: 999px;
-      font-size: 22px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(255, 217, 0, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 920px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-header {
+      padding: 20px 22px;
+      background: linear-gradient(135deg, rgba(7, 50, 106, 0.92), rgba(15, 23, 42, 0.95));
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.2rem, 2.4vw, 1.7rem);
       font-weight: 800;
       font-style: italic;
-      box-shadow: 0 4px 12px rgba(7, 48, 97, 0.25);
+      letter-spacing: 0.2px;
     }
-    .banner-pill span { color: var(--yellow); }
+
+    .title-group h1 span {
+      color: var(--accent);
+    }
+
+    .title-group p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      justify-content: space-between;
+      padding: 14px 22px;
+      background: rgba(9, 16, 30, 0.55);
+      border-bottom: 1px solid var(--card-border);
       align-items: center;
-      margin-bottom: 14px;
     }
-    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      background: var(--navy);
-      color: #fff;
-      border: 0;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.yellow { background: var(--yellow); color: var(--navy-dark); }
-    .status { font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--white);
-      border: 3px solid var(--navy);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 16px rgba(7, 48, 97, 0.12);
-      display: flex;
-      flex-direction: column;
-    }
-    .card-head {
-      background: linear-gradient(180deg, #0b4182, var(--navy-dark));
-      color: #fff;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      font-style: italic;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .card-check {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--yellow);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .card-body {
-      position: relative;
-      padding: 12px;
-      background: #fff;
-      min-height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-body img {
-      width: 100%;
-      height: 190px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-    .piece-badge {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      background: var(--yellow);
-      color: var(--navy-dark);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-weight: 900;
-      font-size: 14px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .piece-badge input {
-      width: 44px;
-      border: 0;
-      background: transparent;
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 14px;
-      text-align: right;
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: #0d182b;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
       outline: none;
     }
 
-    .one-wrap { display: none; gap: 12px; }
-    .one-wrap.active { display: grid; }
-    .one-wrap .card-body { min-height: 340px; }
-    .one-wrap .card-body img { height: 320px; }
-    .one-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-
-    .footer-bar {
-      margin-top: 16px;
-      background: linear-gradient(180deg, #0b4182, var(--navy-dark));
-      color: #fff;
-      border-radius: 12px;
-      padding: 10px 18px;
-      text-align: center;
-      font-weight: 800;
-      font-style: italic;
+    .search-input:focus {
+      border-color: var(--accent);
     }
-    .footer-bar span { color: var(--yellow); margin: 0 8px; }
 
-    .list-card {
-      background: var(--white);
-      border: 3px solid var(--navy);
-      border-radius: 16px;
+    .pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(255, 217, 0, 0.12);
+      border: 1px solid rgba(255, 217, 0, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+      padding: 18px 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
       overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
     }
-    .list-body { padding: 14px 18px; }
-    ul { margin: 0; padding-left: 20px; }
-    li { margin-bottom: 6px; font-weight: 700; }
-    .total-row {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 2px solid #e2e8f0;
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 217, 0, 0.55);
+    }
+
+    .card.selected {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(7, 50, 106, 0.55);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    .thumb-wrap {
+      height: 112px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+    }
+
+    .thumb-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .fallback {
+      display: none;
+      font-size: 0.76rem;
+      color: #334155;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .thumb-wrap.missing img {
+      display: none;
+    }
+
+    .thumb-wrap.missing .fallback {
+      display: block;
+    }
+
+    .card-meta {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card-sub {
       display: flex;
       justify-content: space-between;
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--navy-dark);
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
     }
 
-    .server-actions { display: flex; gap: 8px; }
-    pre {
-      margin: 0;
-      padding: 14px;
-      background: #0f172a;
-      color: #e2e8f0;
+    .qty-tag {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    .bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 22px;
+      background: rgba(9, 16, 30, 0.75);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    button {
+      border: none;
       border-radius: 10px;
-      overflow-x: auto;
-      font-size: 12.5px;
-      line-height: 1.5;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--text);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      color: #0f172a;
+    }
+
+    .btn-pdf:hover {
+      opacity: 0.94;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div>
-      <div class="banner-wrap">
-        <div class="banner-line"></div>
-        <div class="banner-pill">PNG &amp; JPG <span>Checklist</span></div>
-        <div class="banner-line"></div>
+  <div class="app">
+    <header class="top-header">
+      <div class="title-group">
+        <h1>Casing &amp; Capping <span>Accessories</span></h1>
+        <p>Select items to generate a checklist-style PDF (Image &rarr; Name &rarr; Box)</p>
       </div>
+      <div class="pill" id="count-pill">0 Selected</div>
+    </header>
 
-      <div class="toolbar">
-        <div class="status" id="status">Loading PNG &amp; JPG files...</div>
-        <div class="btns">
-          <button id="modeBtn" type="button">One-by-One View</button>
-          <button id="pickFolderBtn" class="yellow" type="button">Pick Folder (Fallback)</button>
-          <input id="folderInput" type="file" webkitdirectory directory multiple accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
-        </div>
-      </div>
-
-      <div class="one-wrap" id="oneWrap">
-        <div class="one-nav">
-          <button id="prevBtn" type="button">Prev</button>
-          <strong id="oneCounter">0 / 0</strong>
-          <button id="nextBtn" type="button">Next</button>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title" id="oneTitle">-</div>
-            <input type="checkbox" class="card-check" id="oneCheck" />
-          </div>
-          <div class="card-body">
-            <img id="oneImg" alt="" />
-            <label class="piece-badge">
-              <input type="number" id="onePcs" min="0" value="1" />
-              <span>Piece</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid" id="grid"></div>
-
-      <div class="footer-bar">
-        PNG &amp; JPG with Name <span>•</span> Live Piece List
-      </div>
+    <div class="toolbar">
+      <input
+        type="text"
+        class="search-input"
+        id="search-input"
+        placeholder="Search item or file (e.g. ffff.jpg, Junction)..."
+      />
+      <button type="button" class="btn-ghost" id="toggle-all-btn">Select All</button>
     </div>
 
-    <div class="list-card">
-      <div class="card-head">
-        <div class="card-title">Selected List (<span id="selectedCount">0</span>)</div>
+    <section class="grid" id="items-grid"></section>
+
+    <footer class="bottom-bar">
+      <span class="footer-note">Clean Wiring &bull; Professional Finish</span>
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="clear-btn">Clear</button>
+        <button type="button" class="btn-pdf" id="generate-pdf-btn">Generate Checklist PDF</button>
       </div>
-      <div class="list-body">
-        <ul id="selectedList"></ul>
-        <div class="total-row">
-          <span>Total Pieces</span>
-          <span><span id="totalPcs">0</span> Pieces</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Embedded server.js inside HTML -->
-    <div class="list-card">
-      <div class="card-head">
-        <div class="card-title">server.js (Node Local Server)</div>
-        <div class="server-actions">
-          <button id="copyServerBtn" class="yellow" type="button">Copy</button>
-          <button id="downloadServerBtn" type="button">Download server.js</button>
-        </div>
-      </div>
-      <div class="list-body">
-        <script type="text/plain" id="serverJsSource">
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
-
-const ROOT = __dirname;
-const IMG_DIR = path.join(ROOT, "images");
-const EXT_MAP = {
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg"
-};
-
-function isImage(name) {
-  return Object.prototype.hasOwnProperty.call(EXT_MAP, path.extname(name).toLowerCase());
-}
-
-function naturalSort(a, b) {
-  return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
-}
-
-http.createServer((req, res) => {
-  if (req.url === "/api/images") {
-    const files = fs.existsSync(IMG_DIR)
-      ? fs.readdirSync(IMG_DIR).filter(isImage).sort(naturalSort)
-      : [];
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify(files));
-  }
-
-  if (req.url.startsWith("/images/")) {
-    const safeName = path.basename(decodeURIComponent(req.url.slice(8)));
-    const ext = path.extname(safeName).toLowerCase();
-    if (!EXT_MAP[ext]) {
-      res.writeHead(404);
-      return res.end("Not found");
-    }
-    const filePath = path.join(IMG_DIR, safeName);
-    if (fs.existsSync(filePath)) {
-      res.writeHead(200, { "Content-Type": EXT_MAP[ext] });
-      return fs.createReadStream(filePath).pipe(res);
-    }
-  }
-
-  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-  fs.createReadStream(path.join(ROOT, "index.html")).pipe(res);
-}).listen(3000, () => console.log("http://localhost:3000"));
-        </script>
-        <pre id="serverCodeView"></pre>
-      </div>
-    </div>
+    </footer>
   </div>
 
   <script>
-    const IMG_EXT_REGEX = /\.(png|jpe?g)$/i;
+    const items = [
+      { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: "1 Piece" },
+      { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: "1 Piece" },
+      { id: 3, name: "External Angle (90° Bend)", file: "ffff2.jpg", qty: "1 Piece" },
+      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: "1 Piece" }
+    ];
 
-    const grid = document.getElementById("grid");
-    const statusEl = document.getElementById("status");
-    const selectedList = document.getElementById("selectedList");
-    const selectedCount = document.getElementById("selectedCount");
-    const totalPcsEl = document.getElementById("totalPcs");
+    const selectedIds = new Set();
+    const gridEl = document.getElementById("items-grid");
+    const countPill = document.getElementById("count-pill");
+    const searchInput = document.getElementById("search-input");
+    const toggleAllBtn = document.getElementById("toggle-all-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const generatePdfBtn = document.getElementById("generate-pdf-btn");
 
-    const modeBtn = document.getElementById("modeBtn");
-    const oneWrap = document.getElementById("oneWrap");
-    const oneImg = document.getElementById("oneImg");
-    const oneTitle = document.getElementById("oneTitle");
-    const oneCounter = document.getElementById("oneCounter");
-    const onePcs = document.getElementById("onePcs");
-    const oneCheck = document.getElementById("oneCheck");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
+    const imageCache = new Map();
 
-    const pickFolderBtn = document.getElementById("pickFolderBtn");
-    const folderInput = document.getElementById("folderInput");
-
-    const serverSource = document.getElementById("serverJsSource").textContent.trim();
-    const serverCodeView = document.getElementById("serverCodeView");
-    const copyServerBtn = document.getElementById("copyServerBtn");
-    const downloadServerBtn = document.getElementById("downloadServerBtn");
-
-    serverCodeView.textContent = serverSource;
-
-    copyServerBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(serverSource);
-        copyServerBtn.textContent = "Copied!";
-        setTimeout(() => (copyServerBtn.textContent = "Copy"), 1500);
-      } catch {
-        copyServerBtn.textContent = "Copy failed";
-      }
-    });
-
-    downloadServerBtn.addEventListener("click", () => {
-      const blob = new Blob([serverSource], { type: "application/javascript" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "server.js";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    let entries = [];
-    let oneMode = false;
-    let currentIdx = 0;
-
-    function naturalSort(a, b) {
-      return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+    function updateCount() {
+      countPill.textContent = `${selectedIds.size} Selected`;
+      toggleAllBtn.textContent =
+        selectedIds.size === items.length ? "Deselect All" : "Select All";
     }
 
-    function displayName(fileName) {
-      return fileName.replace(IMG_EXT_REGEX, "");
-    }
+    function renderGrid(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      gridEl.innerHTML = "";
 
-    function renderAll() {
-      grid.innerHTML = "";
-      entries.forEach((item, idx) => {
-        const label = displayName(item.name);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-head">
-            <div class="card-title" title="${item.name}">${label}</div>
-            <input type="checkbox" class="card-check" ${item.checked ? "checked" : ""} data-role="check" />
-          </div>
-          <div class="card-body">
-            <img src="${item.url}" alt="${label}" loading="lazy" />
-            <label class="piece-badge">
-              <input type="number" min="0" value="${item.pcs}" data-role="pcs" />
-              <span>Piece</span>
-            </label>
+      const filtered = items.filter(
+        (item) =>
+          item.name.toLowerCase().includes(q) || item.file.toLowerCase().includes(q)
+      );
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card" + (selectedIds.has(item.id) ? " selected" : "");
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        top.innerHTML = `<span>#${item.id}</span>`;
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "card-check";
+        checkbox.checked = selectedIds.has(item.id);
+        top.appendChild(checkbox);
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "thumb-wrap";
+
+        const img = document.createElement("img");
+        img.src = item.file;
+        img.alt = item.name;
+
+        const fallback = document.createElement("div");
+        fallback.className = "fallback";
+        fallback.textContent = `Missing: ${item.file}`;
+
+        img.addEventListener("load", () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            imageCache.set(item.file, canvas.toDataURL("image/jpeg", 0.92));
+          } catch (_) {}
+        });
+
+        img.addEventListener("error", () => {
+          thumbWrap.classList.add("missing");
+        });
+
+        thumbWrap.appendChild(img);
+        thumbWrap.appendChild(fallback);
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        meta.innerHTML = `
+          <div class="card-title">${item.name}</div>
+          <div class="card-sub">
+            <span>${item.file}</span>
+            <span class="qty-tag">${item.qty}</span>
           </div>
         `;
 
-        const pcsInput = card.querySelector('[data-role="pcs"]');
-        const checkInput = card.querySelector('[data-role="check"]');
+        const toggle = () => {
+          if (selectedIds.has(item.id)) {
+            selectedIds.delete(item.id);
+          } else {
+            selectedIds.add(item.id);
+          }
+          renderGrid(searchInput.value);
+          updateCount();
+        };
 
-        pcsInput.addEventListener("input", () => {
-          item.pcs = Math.max(0, parseInt(pcsInput.value, 10) || 0);
-          if (oneMode && currentIdx === idx) onePcs.value = String(item.pcs);
-          renderSelected();
+        card.addEventListener("click", (e) => {
+          if (e.target === checkbox) return;
+          toggle();
         });
+        checkbox.addEventListener("change", toggle);
 
-        checkInput.addEventListener("change", () => {
-          item.checked = checkInput.checked;
-          if (oneMode && currentIdx === idx) oneCheck.checked = item.checked;
-          renderSelected();
-        });
-
-        grid.appendChild(card);
+        card.appendChild(top);
+        card.appendChild(thumbWrap);
+        card.appendChild(meta);
+        gridEl.appendChild(card);
       });
-
-      renderOne();
-      renderSelected();
     }
 
-    function renderOne() {
-      oneWrap.classList.toggle("active", oneMode && entries.length > 0);
-      grid.style.display = oneMode ? "none" : "grid";
-      if (!oneMode || entries.length === 0) return;
+    toggleAllBtn.addEventListener("click", () => {
+      if (selectedIds.size === items.length) {
+        selectedIds.clear();
+      } else {
+        items.forEach((item) => selectedIds.add(item.id));
+      }
+      renderGrid(searchInput.value);
+      updateCount();
+    });
 
-      currentIdx = Math.max(0, Math.min(currentIdx, entries.length - 1));
-      const item = entries[currentIdx];
-      const label = displayName(item.name);
-      oneCounter.textContent = `${currentIdx + 1} / ${entries.length}`;
-      oneTitle.textContent = label;
-      oneImg.src = item.url;
-      oneImg.alt = label;
-      onePcs.value = String(item.pcs);
-      oneCheck.checked = item.checked;
-    }
+    clearBtn.addEventListener("click", () => {
+      selectedIds.clear();
+      renderGrid(searchInput.value);
+      updateCount();
+    });
 
-    function renderSelected() {
-      const chosen = entries.filter((e) => e.checked);
-      selectedCount.textContent = String(chosen.length);
-      selectedList.innerHTML = "";
+    searchInput.addEventListener("input", () => renderGrid(searchInput.value));
 
-      let total = 0;
+    generatePdfBtn.addEventListener("click", () => {
+      const chosen = items.filter((item) => selectedIds.has(item.id));
       if (chosen.length === 0) {
-        selectedList.innerHTML = '<li style="list-style:none;margin-left:-20px;color:#64748b;">Abhi kuch select nahi hai.</li>';
-        totalPcsEl.textContent = "0";
+        alert("Kam se kam 1 image select karein.");
         return;
       }
 
-      chosen.forEach((e) => {
-        total += e.pcs;
-        const li = document.createElement("li");
-        li.textContent = `${displayName(e.name)} — ${e.pcs} Piece`;
-        selectedList.appendChild(li);
-      });
-      totalPcsEl.textContent = String(total);
-    }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
-    modeBtn.addEventListener("click", () => {
-      oneMode = !oneMode;
-      modeBtn.textContent = oneMode ? "Grid View" : "One-by-One View";
-      renderOne();
-    });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 10;
+      const tableW = pageW - margin * 2;
 
-    prevBtn.addEventListener("click", () => {
-      currentIdx = (currentIdx - 1 + entries.length) % entries.length;
-      renderOne();
-    });
+      // Columns matching checklist style: # | Image | Name & Details | Checkbox
+      const colNumW = 12;
+      const colImgW = 34;
+      const colBoxW = 18;
+      const colNameW = tableW - colNumW - colImgW - colBoxW;
+      const rowH = 28;
 
-    nextBtn.addEventListener("click", () => {
-      currentIdx = (currentIdx + 1) % entries.length;
-      renderOne();
-    });
+      function drawHeader(yPos) {
+        doc.setFillColor(20, 20, 20);
+        doc.rect(margin, yPos, tableW, 11, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text("CASING & CAPPING ACCESSORIES CHECKLIST", margin + 4, yPos + 7.2);
 
-    onePcs.addEventListener("input", () => {
-      if (!entries[currentIdx]) return;
-      entries[currentIdx].pcs = Math.max(0, parseInt(onePcs.value, 10) || 0);
-      renderAll();
-    });
-
-    oneCheck.addEventListener("change", () => {
-      if (!entries[currentIdx]) return;
-      entries[currentIdx].checked = oneCheck.checked;
-      renderAll();
-    });
-
-    async function loadFromServer() {
-      try {
-        const res = await fetch("/api/images");
-        if (!res.ok) throw new Error("No server");
-        const files = await res.json();
-        entries = files.map((name) => ({
-          name,
-          url: `/images/${encodeURIComponent(name)}`,
-          pcs: 1,
-          checked: false
-        }));
-        currentIdx = 0;
-        statusEl.textContent = `Auto-loaded ${entries.length} PNG/JPG file(s).`;
-        renderAll();
-      } catch {
-        statusEl.textContent = "Local server nahi mila. Neeche se server.js download karein ya 'Pick Folder (Fallback)' use karein.";
+        // Checkbox icon in header
+        doc.setDrawColor(255, 255, 255);
+        doc.setLineWidth(0.6);
+        doc.rect(margin + tableW - 13, yPos + 2.5, 6, 6);
+        return yPos + 11;
       }
-    }
 
-    pickFolderBtn.addEventListener("click", () => folderInput.click());
-    folderInput.addEventListener("change", () => {
-      const matched = Array.from(folderInput.files || [])
-        .filter((f) => IMG_EXT_REGEX.test(f.name))
-        .sort((a, b) => naturalSort(a.name, b.name));
+      let y = drawHeader(margin);
 
-      entries = matched.map((file) => ({
-        name: file.name,
-        url: URL.createObjectURL(file),
-        pcs: 1,
-        checked: false
-      }));
-      currentIdx = 0;
-      statusEl.textContent = `Loaded ${entries.length} PNG/JPG file(s).`;
-      renderAll();
+      chosen.forEach((item, idx) => {
+        if (y + rowH > pageH - margin) {
+          doc.addPage();
+          y = drawHeader(margin);
+        }
+
+        doc.setDrawColor(60, 60, 60);
+        doc.setLineWidth(0.35);
+
+        // Outer row
+        doc.rect(margin, y, tableW, rowH);
+        // Column dividers
+        doc.line(margin + colNumW, y, margin + colNumW, y + rowH);
+        doc.line(margin + colNumW + colImgW, y, margin + colNumW + colImgW, y + rowH);
+        doc.line(margin + tableW - colBoxW, y, margin + tableW - colBoxW, y + rowH);
+
+        // 1. Index number
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13);
+        doc.text(String(idx + 1), margin + colNumW / 2, y + rowH / 2 + 4.2, { align: "center" });
+
+        // 2. Image first
+        const dataUrl = imageCache.get(item.file);
+        if (dataUrl) {
+          doc.addImage(
+            dataUrl,
+            "JPEG",
+            margin + colNumW + 3,
+            y + 3,
+            colImgW - 6,
+            rowH - 6,
+            undefined,
+            "FAST"
+          );
+        } else {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.5);
+          doc.setTextColor(100, 116, 139);
+          doc.text("No IMG", margin + colNumW + colImgW / 2, y + rowH / 2 + 2, {
+            align: "center"
+          });
+        }
+
+        // 3. Name & metadata
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text(item.name.toUpperCase(), margin + colNumW + colImgW + 4, y + 10);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`• File: ${item.file}   • Qty: ${item.qty}`, margin + colNumW + colImgW + 4, y + 18);
+
+        // 4. Empty checklist square box
+        const boxSize = 8;
+        const boxX = margin + tableW - colBoxW / 2 - boxSize / 2;
+        const boxY = y + rowH / 2 - boxSize / 2;
+        doc.setDrawColor(30, 41, 59);
+        doc.setLineWidth(0.6);
+        doc.rect(boxX, boxY, boxSize, boxSize);
+
+        y += rowH;
+      });
+
+      doc.save("casing-accessories-checklist.pdf");
     });
 
-    loadFromServer();
+    renderGrid();
+    updateCount();
   </script>
 </body>
 </html>
