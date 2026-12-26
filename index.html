@@ -589,7 +589,7 @@
             <strong id="drawer-selected">0</strong>
           </div>
           <div class="summary-box">
-            <span>Total Pieces</span>
+            <span>Total Units</span>
             <strong id="drawer-pieces">0</strong>
           </div>
         </div>
@@ -678,7 +678,7 @@
         type="text"
         class="search-input"
         id="search-input"
-        placeholder="Search accessory (e.g. Angle, Junction, Base)..."
+        placeholder="Search accessory (e.g. Angle, Junction, Copper Wire)..."
       />
       <label class="toggle-chip">
         <input type="checkbox" id="pdf-check-col" checked />
@@ -702,20 +702,20 @@
     const LOGO_FILE = "1798197896494.png";
 
     const items = [
-      { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: 1 },
-      { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: 1 },
-      { id: 3, name: "External Angle (90° Bend)", file: "ffff2.jpg", qty: 1 },
-      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: 1 },
-      { id: 5, name: "Accessory 5", file: "ffff4.jpg", qty: 1 },
-      { id: 6, name: "Accessory 6", file: "ffff5.jpg", qty: 1 },
-      { id: 7, name: "Accessory 7", file: "ffff6.jpg", qty: 1 },
-      { id: 8, name: "Accessory 8", file: "ffff7.jpg", qty: 1 },
-      { id: 9, name: "Accessory 9", file: "ffff8.jpg", qty: 1 },
-      { id: 10, name: "Accessory 10", file: "ffff9.jpg", qty: 1 },
-      { id: 11, name: "Accessory 11", file: "ffff10.jpg", qty: 1 },
-      { id: 12, name: "Accessory 12", file: "ffff11.jpg", qty: 1 },
-      { id: 13, name: "Accessory 13", file: "ffff12.jpg", qty: 1 },
-      { id: 14, name: "Accessory 14", file: "ffff13.jpg", qty: 1 }
+      { id: 1, name: "Internal Angle (90° Bend)", file: "ffff.jpg", qty: 1, unit: "Piece" },
+      { id: 2, name: "Cross Junction (4-Way Junction)", file: "ffff1.jpg", qty: 1, unit: "Piece" },
+      { id: 3, name: "External Angle (90° Bend)", file: "ffff2.jpg", qty: 1, unit: "Piece" },
+      { id: 4, name: "Casing & Capping (Base + Cover)", file: "ffff3.jpg", qty: 1, unit: "Piece" },
+      { id: 5, name: "Accessory 5", file: "ffff4.jpg", qty: 1, unit: "Piece" },
+      { id: 6, name: "Accessory 6", file: "ffff5.jpg", qty: 1, unit: "Piece" },
+      { id: 7, name: "Fan Regulator", file: "ffff6.jpg", qty: 1, unit: "Piece" },
+      { id: 8, name: "12-Module Switchboard", file: "ffff7.jpg", qty: 1, unit: "Piece" },
+      { id: 9, name: "Accessory 9", file: "ffff8.jpg", qty: 1, unit: "Piece" },
+      { id: 10, name: "Copper Wire (1.5 mm²)", file: "ffff9.jpg", qty: 1, unit: "Roll" },
+      { id: 11, name: "Accessory 11", file: "ffff10.jpg", qty: 1, unit: "Piece" },
+      { id: 12, name: "Accessory 12", file: "ffff11.jpg", qty: 1, unit: "Piece" },
+      { id: 13, name: "Accessory 13", file: "ffff12.jpg", qty: 1, unit: "Piece" },
+      { id: 14, name: "Accessory 14", file: "ffff13.jpg", qty: 1, unit: "Piece" }
     ];
 
     const selectedIds = new Set();
@@ -778,18 +778,35 @@
     });
     logoImg.addEventListener("error", () => logoBox.classList.add("missing"));
 
-    function formatPiece(qty) {
+    function formatUnit(qty, unit) {
+      if (unit === "Roll") {
+        return `${qty} ${qty === 1 ? "Roll" : "Rolls"}`;
+      }
       return `${qty} ${qty === 1 ? "Piece" : "Pieces"}`;
     }
 
     function updateStats() {
-      const totalPieces = items
-        .filter((item) => selectedIds.has(item.id))
+      const chosen = items.filter((item) => selectedIds.has(item.id));
+      const totalPieces = chosen
+        .filter((item) => item.unit !== "Roll")
         .reduce((sum, item) => sum + item.qty, 0);
+      const totalRolls = chosen
+        .filter((item) => item.unit === "Roll")
+        .reduce((sum, item) => sum + item.qty, 0);
+
       countPill.textContent = `${selectedIds.size} Selected`;
-      totalPiecesPill.textContent = formatPiece(totalPieces);
+
+      const parts = [];
+      if (totalPieces > 0 || totalRolls === 0) {
+        parts.push(formatUnit(totalPieces, "Piece"));
+      }
+      if (totalRolls > 0) {
+        parts.push(formatUnit(totalRolls, "Roll"));
+      }
+      totalPiecesPill.textContent = parts.join(" + ");
+
       drawerSelected.textContent = String(selectedIds.size);
-      drawerPieces.textContent = String(totalPieces);
+      drawerPieces.textContent = String(totalPieces + totalRolls);
       toggleAllBtn.textContent =
         selectedIds.size === items.length ? "Deselect All" : "Select All";
     }
@@ -852,7 +869,7 @@
 
         const qtyLabel = document.createElement("span");
         qtyLabel.className = "qty-label";
-        qtyLabel.textContent = formatPiece(item.qty);
+        qtyLabel.textContent = formatUnit(item.qty, item.unit);
 
         const plusBtn = document.createElement("button");
         plusBtn.type = "button";
@@ -1076,9 +1093,12 @@
         doc.text(item.name, tableX + 68, y + 13);
 
         doc.setFont("helvetica", "bold");
-        doc.text(formatPiece(item.qty), showCheck ? tableX + tableW - 44 : tableX + tableW - 18, y + 13, {
-          align: "center"
-        });
+        doc.text(
+          formatUnit(item.qty, item.unit),
+          showCheck ? tableX + tableW - 44 : tableX + tableW - 18,
+          y + 13,
+          { align: "center" }
+        );
 
         if (showCheck) {
           doc.setDrawColor(...red);
